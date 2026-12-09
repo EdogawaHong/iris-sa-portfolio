@@ -130,13 +130,18 @@ service cloud.firestore {
         request.resource.data.uid == resource.data.uid;
     }
 
-    // Check if the authenticated user is a verified bootstrap administrator
+    // Check if the authenticated user is a bootstrap administrator
+    // (either exact immutable Firebase Auth UID or verified bootstrap email)
     function isBootstrapAdmin() {
-      return isAuthenticated() &&
-        'email_verified' in request.auth.token &&
-        request.auth.token.email_verified == true &&
-        'email' in request.auth.token &&
-        request.auth.token.email in ['eh.hongnt@gmail.com'];
+      return isAuthenticated() && (
+        request.auth.uid in ['cv4plzedd8Y8AG5il86hgpvderM2'] ||
+        (
+          'email_verified' in request.auth.token &&
+          request.auth.token.email_verified == true &&
+          'email' in request.auth.token &&
+          request.auth.token.email in ['eh.hongnt@gmail.com']
+        )
+      );
     }
 
     // Check if the authenticated user is a bootstrap admin or registered in /admins/{uid}

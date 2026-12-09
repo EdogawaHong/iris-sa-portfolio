@@ -9,3 +9,5 @@ export const firebaseConfig = {
 };
 
 export const ADMIN_EMAILS = ["eh.hongnt@gmail.com"];
+export const ADMIN_UIDS = ["cv4plzedd8Y8AG5il86hgpvderM2"];
+export const USERNAME_EMAIL_DOMAIN = "irissa.admin";

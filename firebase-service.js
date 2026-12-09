@@ -22,7 +22,7 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
+import { firebaseConfig, ADMIN_EMAILS, ADMIN_UIDS } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -241,6 +241,9 @@ export async function logoutUser() {
 
 export async function checkIsAdmin(user) {
   if (!user) return false;
+  if (ADMIN_UIDS.includes(user.uid)) {
+    return true;
+  }
   if (user.emailVerified && ADMIN_EMAILS.includes(user.email)) {
     return true;
   }

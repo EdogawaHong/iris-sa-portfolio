@@ -1,4 +1,5 @@
 // Admin CMS Application for Iris Sa (Phượng Nguyễn) Portfolio
+import { USERNAME_EMAIL_DOMAIN } from "./firebase-config.js";
 import {
   observeAuth,
   loginWithGoogle,
@@ -1042,13 +1043,14 @@ document.getElementById("google-login-btn").addEventListener("click", async () =
 document.getElementById("email-login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   loginError.style.display = "none";
+  const rawIdentifier = document.getElementById("login-email").value.trim().toLowerCase();
+  const resolvedEmail = rawIdentifier.includes("@")
+    ? rawIdentifier
+    : `${rawIdentifier}@${USERNAME_EMAIL_DOMAIN}`;
   try {
-    await loginWithEmail(
-      document.getElementById("login-email").value.trim(),
-      document.getElementById("login-password").value
-    );
+    await loginWithEmail(resolvedEmail, document.getElementById("login-password").value);
   } catch (err) {
-    loginError.textContent = "Sai email hoặc mật khẩu: " + (err.code || err.message);
+    loginError.textContent = "Sai tên đăng nhập/email hoặc mật khẩu (" + (err.code || err.message) + ")";
     loginError.style.display = "block";
   }
 });
@@ -1069,7 +1071,11 @@ observeAuth(async (user) => {
     return;
   }
   state.user = user;
-  document.getElementById("admin-user-email").textContent = user.email || user.uid;
+  const displayLabel =
+    user.email && user.email.endsWith(`@${USERNAME_EMAIL_DOMAIN}`)
+      ? user.email.replace(`@${USERNAME_EMAIL_DOMAIN}`, "")
+      : user.email || user.uid;
+  document.getElementById("admin-user-email").textContent = `Admin: ${displayLabel}`;
   showScreen("admin");
   await refreshData();
 });
