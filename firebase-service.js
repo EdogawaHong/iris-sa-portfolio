@@ -22,7 +22,7 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { firebaseConfig, ADMIN_EMAILS, ADMIN_UIDS } from "./firebase-config.js";
+import { firebaseConfig, ADMIN_EMAILS, ADMIN_UIDS } from "./firebase-config.js?v=2";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);

@@ -1,5 +1,5 @@
 // Admin CMS Application for Iris Sa (Phượng Nguyễn) Portfolio
-import { USERNAME_EMAIL_DOMAIN } from "./firebase-config.js";
+import { USERNAME_EMAIL_DOMAIN } from "./firebase-config.js?v=2";
 import {
   observeAuth,
   loginWithGoogle,
@@ -14,7 +14,7 @@ import {
   updateInquiryStatus,
   seedInitialPortfolio,
   compressImageFile
-} from "./firebase-service.js";
+} from "./firebase-service.js?v=2";
 
 const PRESET_IMAGES = [
   "assets/images/installation-triptych.jpg",
@@ -32,6 +32,7 @@ const PRESET_IMAGES = [
 const state = {
   user: null,
   tab: "overview",
+  permissionError: null,
   data: {
     settings: null,
     banners: [],
@@ -178,7 +179,13 @@ function bindImagePickers(root) {
 }
 
 async function refreshData() {
-  state.data = await getRawAdminData();
+  state.permissionError = null;
+  try {
+    state.data = await getRawAdminData();
+  } catch (err) {
+    console.warn("[Admin CMS] Firestore read error:", err);
+    state.permissionError = err?.message || "Missing or insufficient permissions.";
+  }
   const unread = state.data.inquiries.filter((i) => i.status === "new").length;
   const badge = document.getElementById("badge-inquiries");
   if (badge) {
@@ -240,7 +247,20 @@ function renderOverview() {
     </div>
 
     ${
-      !isSeeded
+      state.permissionError
+        ? `<div class="card-box" style="border-color:var(--danger);background:#fef3f2;">
+            <h2 style="color:var(--danger);border-bottom-color:#fecdca;">Cần kích hoạt Firestore Security Rules (1 lần duy nhất)</h2>
+            <p style="margin:0 0 12px;color:var(--ink-soft);">Bạn đã đăng nhập thành công vào Admin (<strong>${escapeHtml(state.user?.email || "")}</strong>), nhưng Cloud Firestore trên dự án <code>iris-sa-art</code> đang từ chối đọc/ghi (<code>${escapeHtml(state.permissionError)}</code>) vì chưa bấm <strong>Publish</strong> cho file <code>firestore.rules</code> trên Firebase Console.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="https://console.firebase.google.com/project/iris-sa-art/firestore/rules" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">Mở Firebase Firestore Rules ↗</a>
+              <button type="button" id="retry-firestore-btn" class="btn-outline btn-sm">Đã Publish → Tải lại dữ liệu</button>
+            </div>
+          </div>`
+        : ""
+    }
+
+    ${
+      !state.permissionError && !isSeeded
         ? `<div class="card-box" style="border-color:#000;">
             <h2>Bước đầu tiên: Khởi tạo dữ liệu lên Cloud Firestore</h2>
             <p style="margin:0;color:var(--ink-soft);">Cơ sở dữ liệu Firestore hiện đang trống. Hãy bấm nút <strong>“Khởi tạo dữ liệu mẫu Iris Sa lên Firestore”</strong> ở góc trên để đẩy toàn bộ mô tả, 3 banner, 10 tác phẩm, 5 bộ sưu tập, 3 bài viết và 3 triển lãm lên Firebase — sau đó bạn có thể tự do chỉnh sửa mọi mục tại đây.</p>
@@ -266,6 +286,18 @@ function renderOverview() {
       </ul>
     </div>
   `;
+
+  const retryBtn = document.getElementById("retry-firestore-btn");
+  if (retryBtn) {
+    retryBtn.addEventListener("click", async () => {
+      retryBtn.disabled = true;
+      retryBtn.textContent = "Đang kiểm tra...";
+      await refreshData();
+      if (!state.permissionError) {
+        showToast("Kết nối Firestore thành công!");
+      }
+    });
+  }
 
   document.getElementById("seed-btn").addEventListener("click", async (e) => {
     const btn = e.currentTarget;
@@ -1044,11 +1076,12 @@ document.getElementById("email-login-form").addEventListener("submit", async (e)
   e.preventDefault();
   loginError.style.display = "none";
   const rawIdentifier = document.getElementById("login-email").value.trim().toLowerCase();
+  const rawPassword = document.getElementById("login-password").value.trim();
   const resolvedEmail = rawIdentifier.includes("@")
     ? rawIdentifier
     : `${rawIdentifier}@${USERNAME_EMAIL_DOMAIN}`;
   try {
-    await loginWithEmail(resolvedEmail, document.getElementById("login-password").value);
+    await loginWithEmail(resolvedEmail, rawPassword);
   } catch (err) {
     loginError.textContent = "Sai tên đăng nhập/email hoặc mật khẩu (" + (err.code || err.message) + ")";
     loginError.style.display = "block";
