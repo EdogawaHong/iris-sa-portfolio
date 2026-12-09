@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artist • Iris Sa (Phượng Nguyễn)</title>
+  <meta name="description" content="Official portfolio & exhibition archive of contemporary Vietnamese visual artist Iris Sa (Phượng Nguyễn) — paintings, painted ceramics, and spatial installations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#/" class="site-wordmark" aria-label="Iris Sa Home">Iris Sa</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#/about" class="nav-link" data-route="/about" data-i18n="nav.about">Giới thiệu</a>
+        <a href="#/featured-works" class="nav-link" data-route="/featured-works" data-i18n="nav.featured">Tác phẩm</a>
+        <a href="#/collections" class="nav-link" data-route="/collections" data-i18n="nav.collections">Bộ sưu tập</a>
+        <a href="#/library" class="nav-link" data-route="/library" data-i18n="nav.library">Thư viện</a>
+        <a href="#/exhibitions" class="nav-link" data-route="/exhibitions" data-i18n="nav.exhibitions">Triển lãm</a>
+        <a href="#/contact" class="nav-link" data-route="/contact" data-i18n="nav.contact">Liên hệ</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <span class="lang-sep">/</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+
+      <div class="mobile-controls">
+        <div class="lang-switch mobile-lang" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <span class="lang-sep">/</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <a href="#/" class="mobile-nav-link" data-route="/" data-i18n="nav.home">Trang chủ</a>
+      <a href="#/about" class="mobile-nav-link" data-route="/about" data-i18n="nav.about">Giới thiệu</a>
+      <a href="#/featured-works" class="mobile-nav-link" data-route="/featured-works" data-i18n="nav.featured">Tác phẩm</a>
+      <a href="#/collections" class="mobile-nav-link" data-route="/collections" data-i18n="nav.collections">Bộ sưu tập</a>
+      <a href="#/library" class="mobile-nav-link" data-route="/library" data-i18n="nav.library">Thư viện</a>
+      <a href="#/exhibitions" class="mobile-nav-link" data-route="/exhibitions" data-i18n="nav.exhibitions">Triển lãm</a>
+      <a href="#/contact" class="mobile-nav-link" data-route="/contact" data-i18n="nav.contact">Liên hệ</a>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Route Outlet -->
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <div class="hairline-rule"></div>
+      <a href="#/" class="footer-wordmark">Iris Sa</a>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-label" data-i18n="footer.studioLabel">Studio</p>
+          <p class="footer-text" data-i18n="footer.studioAddress">Hà Nội · Việt Nam</p>
+          <p class="footer-text footer-muted" data-i18n="footer.representation">Thực hành hội họa &amp; gốm đương đại</p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-label" data-i18n="footer.contactLabel">Liên hệ &amp; Mạng xã hội</p>
+          <p class="footer-text"><a href="mailto:studio@irissa-art.com" class="text-link">studio@irissa-art.com</a></p>
+          <p class="footer-text"><a href="#/contact" class="text-link" data-i18n="footer.inquiryLink">Gửi yêu cầu sưu tầm / triển lãm</a></p>
+          <p class="footer-text"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-link">Instagram</a></p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-label" data-i18n="footer.cvLabel">Hồ sơ nghệ sĩ</p>
+          <p class="footer-text">
+            <button type="button" class="text-link button-reset" id="open-cv-footer" data-i18n="footer.downloadCv">Xem / Tải CV nghệ sĩ</button>
+          </p>
+        </div>
+      </div>
+
+      <p class="footer-copyright" data-i18n="footer.copyright">©2026 Iris Sa (Phượng Nguyễn). Bảo lưu mọi quyền. Bản xem trước Portfolio.</p>
+    </div>
+  </footer>
+
+  <!-- Artwork Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-container">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Close">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous artwork">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-meta"></p>
+          <p id="lightbox-note" class="lightbox-note"></p>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next artwork">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Editorial Article / CV Reader Modal -->
+  <div class="modal-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="reader-dialog">
+      <div class="reader-header">
+        <span class="reader-kicker" id="reader-kicker"></span>
+        <div class="reader-actions">
+          <button type="button" class="reader-print-btn" id="reader-print" style="display:none;" data-i18n="modal.printCv">In / Lưu PDF</button>
+          <button type="button" class="modal-close reader-close" id="reader-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="reader-body" id="reader-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
