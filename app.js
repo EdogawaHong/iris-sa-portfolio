@@ -32,8 +32,10 @@
   const readerBody = document.getElementById("reader-body");
   const readerPrintBtn = document.getElementById("reader-print");
 
+  let LIVE_DATA = SITE_DATA;
+
   function t(path) {
-    return path.split(".").reduce((obj, key) => (obj ? obj[key] : ""), SITE_DATA.ui[state.lang]);
+    return path.split(".").reduce((obj, key) => (obj ? obj[key] : ""), LIVE_DATA.ui[state.lang]);
   }
 
   function localized(val) {
@@ -54,6 +56,18 @@
       const key = el.getAttribute("data-i18n");
       const val = t(key);
       if (val) el.textContent = val;
+    });
+    const emailLink = document.getElementById("footer-email-link");
+    if (emailLink && LIVE_DATA.artist.email) {
+      emailLink.textContent = LIVE_DATA.artist.email;
+      emailLink.href = `mailto:${LIVE_DATA.artist.email}`;
+    }
+    const igLink = document.getElementById("footer-instagram-link");
+    if (igLink && LIVE_DATA.artist.instagramUrl) {
+      igLink.href = LIVE_DATA.artist.instagramUrl;
+    }
+    document.querySelectorAll(".site-wordmark, .footer-wordmark").forEach((el) => {
+      if (LIVE_DATA.artist.name) el.textContent = LIVE_DATA.artist.name;
     });
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
@@ -87,13 +101,27 @@
   // =========================================================================
 
   function renderHome() {
-    const slides = SITE_DATA.heroSlides;
-    const works = SITE_DATA.artworks;
-    const articles = SITE_DATA.articles;
+    const slides = LIVE_DATA.heroSlides;
+    if (state.heroIndex >= slides.length) state.heroIndex = 0;
+    const featuredWorks = LIVE_DATA.artworks.filter((w) => w.featuredOnHome !== false);
+    const works = (featuredWorks.length ? featuredWorks : LIVE_DATA.artworks).slice(0, 10);
+    const articles = LIVE_DATA.articles.slice(0, 3);
     const stageViews = [
-      { label: t("home.galleryView1"), image: "assets/images/installation-triptych.jpg", workId: "installation-view-mo-1" },
-      { label: t("home.galleryView2"), image: "assets/images/installation-nocturne.jpg", workId: "installation-view-mo-2" },
-      { label: t("home.galleryView3"), image: "assets/images/exhibition-art021.jpg", workId: "art021-shanghai-view" }
+      {
+        label: t("home.galleryView1"),
+        image: LIVE_DATA.exhibitionsList[0]?.image || "assets/images/installation-triptych.jpg",
+        workId: "installation-view-mo-1"
+      },
+      {
+        label: t("home.galleryView2"),
+        image: LIVE_DATA.exhibitionsList[0]?.secondaryImage || "assets/images/installation-nocturne.jpg",
+        workId: "installation-view-mo-2"
+      },
+      {
+        label: t("home.galleryView3"),
+        image: LIVE_DATA.exhibitionsList[1]?.image || "assets/images/exhibition-art021.jpg",
+        workId: "art021-shanghai-view"
+      }
     ];
     const currentStage = stageViews[state.announcementView] || stageViews[0];
 
@@ -297,6 +325,13 @@
 
   function renderAbout() {
     const bio = t("about.bioParagraphs");
+    const portraitSrc = LIVE_DATA.artist.portraitImage || "assets/images/installation-nocturne.jpg";
+    const portraitCap = LIVE_DATA.artist.portraitCaption
+      ? localized(LIVE_DATA.artist.portraitCaption)
+      : state.lang === "vi"
+        ? "Không gian triển lãm cá nhân “Nơi bóng tối thở” (Where Shadows Breathe), Mơ Art Space, Hà Nội, 2026."
+        : "Installation view of “Where Shadows Breathe”, Mơ Art Space, Hanoi, 2026.";
+
     appEl.innerHTML = `
       <div class="page-enter">
         <section class="page-section" style="padding-bottom: 64px;">
@@ -311,14 +346,8 @@
                 ${bio.map((p) => `<p>${p}</p>`).join("")}
               </div>
               <figure class="about-visual" style="margin:0;">
-                <img src="assets/images/installation-nocturne.jpg" alt="Iris Sa — Where Shadows Breathe Installation" />
-                <figcaption>
-                  ${
-                    state.lang === "vi"
-                      ? "Không gian triển lãm cá nhân “Nơi bóng tối thở” (Where Shadows Breathe), Mơ Art Space, Hà Nội, 2026."
-                      : "Installation view of “Where Shadows Breathe”, Mơ Art Space, Hanoi, 2026."
-                  }
-                </figcaption>
+                <img src="${portraitSrc}" alt="Iris Sa — Where Shadows Breathe Installation" />
+                <figcaption>${portraitCap}</figcaption>
               </figure>
             </div>
           </div>
@@ -339,7 +368,7 @@
               <div>
                 <h2 class="cv-column-title">${t("about.soloTitle")}</h2>
                 <ul class="cv-list">
-                  ${SITE_DATA.cvData.solo
+                  ${LIVE_DATA.cvData.solo
                     .map(
                       (item) => `
                     <li>
@@ -354,7 +383,7 @@
               <div>
                 <h2 class="cv-column-title">${t("about.groupTitle")}</h2>
                 <ul class="cv-list">
-                  ${SITE_DATA.cvData.group
+                  ${LIVE_DATA.cvData.group
                     .map(
                       (item) => `
                     <li>
@@ -391,8 +420,8 @@
 
     const filteredWorks =
       state.activeFilter === "all"
-        ? SITE_DATA.artworks
-        : SITE_DATA.artworks.filter((w) => w.category === state.activeFilter);
+        ? LIVE_DATA.artworks
+        : LIVE_DATA.artworks.filter((w) => w.category === state.activeFilter);
 
     appEl.innerHTML = `
       <div class="page-enter">
@@ -460,7 +489,7 @@
             <p class="page-intro">${t("collections.intro")}</p>
 
             <div class="collections-grid">
-              ${SITE_DATA.collections
+              ${LIVE_DATA.collections
                 .map(
                   (col) => `
                 <a href="#/collections/${col.slug}" class="collection-card">
@@ -480,9 +509,9 @@
   }
 
   function renderCollectionDetail(slug) {
-    const col = SITE_DATA.collections.find((c) => c.slug === slug) || SITE_DATA.collections[0];
-    const items = col.artworkIds
-      .map((id) => SITE_DATA.artworks.find((w) => w.id === id))
+    const col = LIVE_DATA.collections.find((c) => c.slug === slug) || LIVE_DATA.collections[0];
+    const items = (col.artworkIds || [])
+      .map((id) => LIVE_DATA.artworks.find((w) => w.id === id))
       .filter(Boolean);
     const lead = items[0];
     const rest = items.slice(1);
@@ -572,7 +601,7 @@
             </div>
 
             <div class="newsroom-list">
-              ${SITE_DATA.articles
+              ${LIVE_DATA.articles
                 .map(
                   (art) => `
                 <article class="article-item">
@@ -596,7 +625,7 @@
             <div class="hairline-rule"></div>
             <h2 class="section-label">${t("library.pressLinksTitle")}</h2>
             <div>
-              ${SITE_DATA.cvData.press
+              ${LIVE_DATA.cvData.press
                 .map(
                   (p) => `
                 <div class="press-row">
@@ -624,7 +653,7 @@
             <h1 class="section-label">${t("exhibitions.label")}</h1>
             <p class="page-intro">${t("exhibitions.intro")}</p>
 
-            ${SITE_DATA.exhibitionsList
+            ${LIVE_DATA.exhibitionsList
               .map(
                 (exh) => `
               <article class="exhibition-block">
@@ -686,7 +715,7 @@
               <h2 class="page-title-lg">${t("contact.heading")}</h2>
               <p class="page-intro" style="margin-top:16px;">${t("contact.intro")}</p>
               <p class="footer-text"><strong>Studio:</strong> ${t("footer.studioAddress")}</p>
-              <p class="footer-text"><strong>Email:</strong> <a href="mailto:studio@irissa-art.com" class="underline-link">studio@irissa-art.com</a></p>
+              <p class="footer-text"><strong>Email:</strong> <a href="mailto:${LIVE_DATA.artist.email || "studio@irissa-art.com"}" class="underline-link">${LIVE_DATA.artist.email || "studio@irissa-art.com"}</a></p>
             </div>
 
             <div id="contact-form-wrap">
@@ -727,17 +756,49 @@
 
     const form = document.getElementById("contact-form");
     if (form) {
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const wrap = document.getElementById("contact-form-wrap");
-        wrap.innerHTML = `
-          <div class="contact-success">
-            <h3>${t("contact.successTitle")}</h3>
-            <p style="color:var(--ink-soft);margin-bottom:28px;">${t("contact.successText")}</p>
-            <button type="button" class="arrow-link" id="reset-contact-btn">${t("contact.sendAnother")} ${ARROW_SVG}</button>
-          </div>
-        `;
-        document.getElementById("reset-contact-btn").addEventListener("click", renderContact);
+        const submitBtn = form.querySelector("button[type='submit']");
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = state.lang === "vi" ? "Đang gửi..." : "Sending...";
+        }
+        const payload = {
+          firstName: form.firstName.value,
+          lastName: form.lastName.value,
+          email: form.email.value,
+          subject: form.subject.value,
+          message: form.message.value
+        };
+        try {
+          if (window.FIREBASE_PORTFOLIO?.submitInquiry) {
+            await window.FIREBASE_PORTFOLIO.submitInquiry(payload);
+          }
+          const wrap = document.getElementById("contact-form-wrap");
+          wrap.innerHTML = `
+            <div class="contact-success">
+              <h3>${t("contact.successTitle")}</h3>
+              <p style="color:var(--ink-soft);margin-bottom:28px;">${
+                state.lang === "vi"
+                  ? "Tin nhắn của bạn đã được lưu an toàn vào hệ thống quản trị Firebase của studio Iris Sa. Chúng tôi sẽ phản hồi sớm nhất."
+                  : "Your message has been delivered securely to Iris Sa’s studio archive. We will respond shortly."
+              }</p>
+              <button type="button" class="arrow-link" id="reset-contact-btn">${t("contact.sendAnother")} ${ARROW_SVG}</button>
+            </div>
+          `;
+          document.getElementById("reset-contact-btn").addEventListener("click", renderContact);
+        } catch (err) {
+          console.error("Inquiry submit failed:", err);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = t("contact.submit");
+          }
+          alert(
+            state.lang === "vi"
+              ? "Không thể gửi tin nhắn lúc này. Vui lòng thử lại sau."
+              : "Could not submit your inquiry right now. Please try again."
+          );
+        }
       });
     }
   }
@@ -779,7 +840,7 @@
   function bindArticleButtons() {
     appEl.querySelectorAll("[data-article-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const art = SITE_DATA.articles.find((a) => a.id === btn.dataset.articleId);
+        const art = LIVE_DATA.articles.find((a) => a.id === btn.dataset.articleId);
         if (!art) return;
         readerKicker.textContent = art.source;
         readerPrintBtn.style.display = "none";
@@ -807,19 +868,19 @@
       <p>${t("home.aboutLead")}</p>
       <h3 class="cv-column-title" style="margin-top:28px;">${t("about.soloTitle")}</h3>
       <ul class="cv-list">
-        ${SITE_DATA.cvData.solo
+        ${LIVE_DATA.cvData.solo
           .map((item) => `<li><span class="cv-year">${item.year}</span><span>${localized(item)}</span></li>`)
           .join("")}
       </ul>
       <h3 class="cv-column-title" style="margin-top:28px;">${t("about.groupTitle")}</h3>
       <ul class="cv-list">
-        ${SITE_DATA.cvData.group
+        ${LIVE_DATA.cvData.group
           .map((item) => `<li><span class="cv-year">${item.year}</span><span>${localized(item)}</span></li>`)
           .join("")}
       </ul>
       <h3 class="cv-column-title" style="margin-top:28px;">${t("library.pressLinksTitle")}</h3>
       <ul class="cv-list">
-        ${SITE_DATA.cvData.press
+        ${LIVE_DATA.cvData.press
           .map((p) => `<li><span class="cv-year">${p.year}</span><span><strong>${p.publication}</strong> — ${p.title}</span></li>`)
           .join("")}
       </ul>
@@ -944,6 +1005,22 @@
     }
   });
 
-  // Initial render
+  // Initial render (instant paint from defaults, then seamless live hydrate from Firestore)
   renderCurrentRoute(false);
+
+  async function bootFirebaseData() {
+    let attempts = 0;
+    while (!window.FIREBASE_PORTFOLIO && attempts < 40) {
+      await new Promise((r) => setTimeout(r, 50));
+      attempts++;
+    }
+    if (window.FIREBASE_PORTFOLIO?.hydrateSiteData) {
+      const updated = await window.FIREBASE_PORTFOLIO.hydrateSiteData(SITE_DATA);
+      if (updated && updated._source === "firestore") {
+        LIVE_DATA = updated;
+        renderCurrentRoute(false);
+      }
+    }
+  }
+  bootFirebaseData();
 })();

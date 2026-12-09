@@ -1,0 +1,53 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json",
+    "database": "(default)",
+    "location": "asia-southeast1"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Iris Sa Portfolio",
+        "supportEmail": "eh.hongnt@gmail.com",
+        "authorizedRedirectUris": [
+          "https://iris-sa-art.firebaseapp.com/__/auth/handler",
+          "https://irissa.web.app/__/auth/handler",
+          "https://iris-sa-art.web.app/__/auth/handler",
+          "http://localhost:8787",
+          "http://localhost:5000"
+        ]
+      }
+    }
+  },
+  "hosting": {
+    "site": "irissa",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "firestore.rules",
+      "firestore.indexes.json",
+      "firebase-debug.log",
+      "README.md",
+      ".git/**",
+      "**/.git/**",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "**/*.@(jpg|jpeg|gif|png|webp|svg)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=86400"
+          }
+        ]
+      }
+    ]
+  }
+}

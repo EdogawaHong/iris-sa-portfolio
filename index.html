@@ -73,15 +73,18 @@
 
         <div class="footer-col">
           <p class="footer-label" data-i18n="footer.contactLabel">Liên hệ &amp; Mạng xã hội</p>
-          <p class="footer-text"><a href="mailto:studio@irissa-art.com" class="text-link">studio@irissa-art.com</a></p>
+          <p class="footer-text"><a href="mailto:studio@irissa-art.com" class="text-link" id="footer-email-link">studio@irissa-art.com</a></p>
           <p class="footer-text"><a href="#/contact" class="text-link" data-i18n="footer.inquiryLink">Gửi yêu cầu sưu tầm / triển lãm</a></p>
-          <p class="footer-text"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-link">Instagram</a></p>
+          <p class="footer-text"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-link" id="footer-instagram-link">Instagram</a></p>
         </div>
 
         <div class="footer-col">
           <p class="footer-label" data-i18n="footer.cvLabel">Hồ sơ nghệ sĩ</p>
           <p class="footer-text">
             <button type="button" class="text-link button-reset" id="open-cv-footer" data-i18n="footer.downloadCv">Xem / Tải CV nghệ sĩ</button>
+          </p>
+          <p class="footer-text" style="margin-top: 10px;">
+            <a href="admin.html" class="text-link footer-muted" style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;">Admin CMS →</a>
           </p>
         </div>
       </div>
@@ -126,6 +129,7 @@
   </div>
 
   <script src="data.js"></script>
+  <script type="module" src="firebase-service.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,427 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Cloud Firestore
+// structures for the Iris Sa Artist Portfolio & Admin CMS:
+//
+// Collection: admins
+// Document ID: {uid} (Firebase Auth UID of the administrator)
+// Fields:
+//   - email: string (required, valid email, 3..200 chars) - Admin email address
+//   - role: string (required, must equal 'admin') - Admin role marker
+//   - createdAt: timestamp (optional, immutable once set) - Creation timestamp
+//
+// Collection: site_settings
+// Document ID: 'main' (writes restricted strictly to docId == 'main')
+// Fields:
+//   - artist: map (optional, <= 40 keys) - Artist metadata
+//   - home: map (optional, <= 40 keys) - Home page settings & announcements
+//   - about: map (optional, <= 40 keys) - Biography & curatorial note
+//   - footer: map (optional, <= 40 keys) - Studio & footer contact metadata
+//   - cv: map (optional, <= 40 keys) - Solo/group exhibitions & press CV lists
+//   - updatedAt: timestamp (optional) - Last updated timestamp
+//
+// Collection: banners
+// Document ID: {bannerId}
+// Fields:
+//   - order: number (required, -10000..100000) - Display order
+//   - image: string (required, <= 900000 chars, URL / relative path / Data URL)
+//   - alt: string (required, <= 300 chars) - Image alt text
+//   - quote: map { vi: string <= 1000, en: string <= 1000 } (required)
+//   - caption: map { vi: string <= 500, en: string <= 500 } (required)
+//   - visible: bool (required) - Whether slide is shown on homepage
+//   - updatedAt: timestamp (optional) - Last updated timestamp
+//
+// Collection: artworks
+// Document ID: {artworkId}
+// Fields:
+//   - order: number (required, -10000..100000) - Display order
+//   - image: string (required, <= 900000 chars, URL / relative path / Data URL)
+//   - fullImage: string (required, <= 900000 chars, URL / relative path / Data URL)
+//   - category: string (required, enum: 'painting' | 'ceramic' | 'installation')
+//   - collectionSlug: string (required, <= 100 chars) - Related collection slug
+//   - featuredOnHome: bool (required) - Whether featured on homepage grid
+//   - title: map { vi: string <= 300, en: string <= 300 } (required)
+//   - medium: map { vi: string <= 300, en: string <= 300 } (required)
+//   - dimensions: string (required, <= 200 chars)
+//   - year: string (required, <= 40 chars)
+//   - note: map { vi: string <= 2000, en: string <= 2000 } (required)
+//   - updatedAt: timestamp (optional) - Last updated timestamp
+//
+// Collection: collections
+// Document ID: {collectionId}
+// Fields:
+//   - order: number (required, -10000..100000) - Display order
+//   - slug: string (required, 1..100 chars) - Unique route slug
+//   - cover: string (required, <= 900000 chars, URL / relative path / Data URL)
+//   - year: string (required, <= 40 chars)
+//   - title: map { vi: string <= 300, en: string <= 300 } (required)
+//   - subtitle: map { vi: string <= 300, en: string <= 300 } (required)
+//   - description: map { vi: string <= 3000, en: string <= 3000 } (required)
+//   - updatedAt: timestamp (optional) - Last updated timestamp
+//
+// Collection: articles
+// Document ID: {articleId}
+// Fields:
+//   - order: number (required, -10000..100000) - Display order
+//   - date: string (required, <= 40 chars) - Publication date label
+//   - source: string (required, <= 200 chars) - Publication / source name
+//   - title: map { vi: string <= 400, en: string <= 400 } (required)
+//   - excerpt: map { vi: string <= 1500, en: string <= 1500 } (required)
+//   - body: map { vi: list <= 100 items, en: list <= 100 items } (required)
+//   - updatedAt: timestamp (optional) - Last updated timestamp
+//
+// Collection: exhibitions
+// Document ID: {exhibitionId}
+// Fields:
+//   - order: number (required, -10000..100000) - Display order
+//   - type: map { vi: string <= 200, en: string <= 200 } (required)
+//   - title: map { vi: string <= 400, en: string <= 400 } (required)
+//   - curator: string (required, <= 200 chars)
+//   - venue: map { vi: string <= 400, en: string <= 400 } (required)
+//   - date: map { vi: string <= 100, en: string <= 100 } (required)
+//   - image: string (required, <= 900000 chars, URL / relative path / Data URL)
+//   - secondaryImage: string (optional, <= 900000 chars, URL / relative path / Data URL)
+//   - description: map { vi: string <= 5000, en: string <= 5000 } (required)
+//   - updatedAt: timestamp (optional) - Last updated timestamp
+//
+// Collection: inquiries
+// Document ID: {inquiryId}
+// Fields:
+//   - firstName: string (required, 1..100 chars, immutable)
+//   - lastName: string (required, 1..100 chars, immutable)
+//   - email: string (required, valid email, 3..200 chars, immutable)
+//   - subject: string (required, 0..200 chars, immutable)
+//   - message: string (required, 1..5000 chars, immutable)
+//   - status: string (required, 'new' on create; 'new' | 'read' | 'replied' on admin update)
+//   - createdAt: timestamp (required, == request.time on create, immutable)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path resource by UID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify UID field (when present) matches authenticated caller on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Verify UID field (when present) is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Check if the authenticated user is a verified bootstrap administrator
+    function isBootstrapAdmin() {
+      return isAuthenticated() &&
+        'email_verified' in request.auth.token &&
+        request.auth.token.email_verified == true &&
+        'email' in request.auth.token &&
+        request.auth.token.email in ['eh.hongnt@gmail.com'];
+    }
+
+    // Check if the authenticated user is a bootstrap admin or registered in /admins/{uid}
+    function isAdmin() {
+      return isAuthenticated() && (
+        isBootstrapAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validate that the incoming document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that the incoming document contains all required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Ensure specified immutable fields are not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate basic email format and safe length bounds
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 200 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate ordering number within reasonable bounds
+    function isValidOrder(val) {
+      return (val is int || val is float) && val >= -10000 && val <= 100000;
+    }
+
+    // Validate optional timestamp field
+    function isOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    // Validate image value: safe URL, relative asset path, or compressed Data URL (<= 900,000 chars)
+    // Uses O(1) prefix slicing instead of regex scanning over large base64 Data URLs.
+    function isValidImageValue(val) {
+      return val is string &&
+        val.size() <= 900000 && (
+          val.size() == 0 ||
+          (val.size() >= 8 && val[0:8] == 'https://') ||
+          (val.size() >= 7 && val[0:7] == 'http://') ||
+          (val.size() >= 11 && val[0:11] == 'data:image/') ||
+          (val.size() >= 7 && val[0:7] == 'assets/') ||
+          (val.size() >= 8 && val[0:8] == '/assets/') ||
+          (val.size() >= 9 && val[0:9] == './assets/')
+        );
+    }
+
+    // Validate bilingual localized string map { vi: string, en: string }
+    function isLocalizedString(val, maxLen) {
+      return val is map &&
+        val.keys().hasOnly(['vi', 'en']) &&
+        val.keys().hasAll(['vi', 'en']) &&
+        val.vi is string && val.vi.size() <= maxLen &&
+        val.en is string && val.en.size() <= maxLen;
+    }
+
+    // Validate bilingual paragraph list map { vi: list<string>, en: list<string> }
+    function isLocalizedStringList(val, maxItems, maxItemLen) {
+      return val is map &&
+        val.keys().hasOnly(['vi', 'en']) &&
+        val.keys().hasAll(['vi', 'en']) &&
+        val.vi is list && val.vi.size() <= maxItems &&
+        (val.vi.size() == 0 || (val.vi[0] is string && val.vi[0].size() <= maxItemLen)) &&
+        val.en is list && val.en.size() <= maxItems &&
+        (val.en.size() == 0 || (val.en[0] is string && val.en[0].size() <= maxItemLen));
+    }
+
+    // Validate optional settings section map with bounded key count
+    function isOptionalSettingsMap(data, field) {
+      return !(field in data) || (data[field] is map && data[field].keys().size() <= 40);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidAdmin(data) {
+      return hasOnlyAllowedFields(['email', 'role', 'createdAt']) &&
+        hasRequiredFields(['email', 'role']) &&
+        isValidEmail(data.email) &&
+        data.role == 'admin' &&
+        isOptionalTimestamp(data, 'createdAt');
+    }
+
+    function isValidSiteSettings(data) {
+      return hasOnlyAllowedFields(['artist', 'home', 'about', 'footer', 'cv', 'updatedAt']) &&
+        data.keys().size() > 0 &&
+        isOptionalSettingsMap(data, 'artist') &&
+        isOptionalSettingsMap(data, 'home') &&
+        isOptionalSettingsMap(data, 'about') &&
+        isOptionalSettingsMap(data, 'footer') &&
+        isOptionalSettingsMap(data, 'cv') &&
+        isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidBanner(data) {
+      return hasOnlyAllowedFields(['order', 'image', 'alt', 'quote', 'caption', 'visible', 'updatedAt']) &&
+        hasRequiredFields(['order', 'image', 'alt', 'quote', 'caption', 'visible']) &&
+        isValidOrder(data.order) &&
+        isValidImageValue(data.image) &&
+        data.alt is string && data.alt.size() <= 300 &&
+        isLocalizedString(data.quote, 1000) &&
+        isLocalizedString(data.caption, 500) &&
+        data.visible is bool &&
+        isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidArtwork(data) {
+      return hasOnlyAllowedFields([
+          'order', 'image', 'fullImage', 'category', 'collectionSlug',
+          'featuredOnHome', 'title', 'medium', 'dimensions', 'year', 'note', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'order', 'image', 'fullImage', 'category', 'collectionSlug',
+          'featuredOnHome', 'title', 'medium', 'dimensions', 'year', 'note'
+        ]) &&
+        isValidOrder(data.order) &&
+        isValidImageValue(data.image) &&
+        isValidImageValue(data.fullImage) &&
+        data.category in ['painting', 'ceramic', 'installation'] &&
+        data.collectionSlug is string && data.collectionSlug.size() <= 100 &&
+        data.featuredOnHome is bool &&
+        isLocalizedString(data.title, 300) &&
+        isLocalizedString(data.medium, 300) &&
+        data.dimensions is string && data.dimensions.size() <= 200 &&
+        data.year is string && data.year.size() <= 40 &&
+        isLocalizedString(data.note, 2000) &&
+        isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidCollection(data) {
+      return hasOnlyAllowedFields([
+          'order', 'slug', 'cover', 'year', 'title', 'subtitle', 'description', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'order', 'slug', 'cover', 'year', 'title', 'subtitle', 'description'
+        ]) &&
+        isValidOrder(data.order) &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 100 &&
+        isValidImageValue(data.cover) &&
+        data.year is string && data.year.size() <= 40 &&
+        isLocalizedString(data.title, 300) &&
+        isLocalizedString(data.subtitle, 300) &&
+        isLocalizedString(data.description, 3000) &&
+        isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidArticle(data) {
+      return hasOnlyAllowedFields([
+          'order', 'date', 'source', 'title', 'excerpt', 'body', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'order', 'date', 'source', 'title', 'excerpt', 'body'
+        ]) &&
+        isValidOrder(data.order) &&
+        data.date is string && data.date.size() <= 40 &&
+        data.source is string && data.source.size() <= 200 &&
+        isLocalizedString(data.title, 400) &&
+        isLocalizedString(data.excerpt, 1500) &&
+        isLocalizedStringList(data.body, 100, 10000) &&
+        isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidExhibition(data) {
+      return hasOnlyAllowedFields([
+          'order', 'type', 'title', 'curator', 'venue', 'date',
+          'image', 'secondaryImage', 'description', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'order', 'type', 'title', 'curator', 'venue', 'date',
+          'image', 'description'
+        ]) &&
+        isValidOrder(data.order) &&
+        isLocalizedString(data.type, 200) &&
+        isLocalizedString(data.title, 400) &&
+        data.curator is string && data.curator.size() <= 200 &&
+        isLocalizedString(data.venue, 400) &&
+        isLocalizedString(data.date, 100) &&
+        isValidImageValue(data.image) &&
+        (!('secondaryImage' in data) || isValidImageValue(data.secondaryImage)) &&
+        isLocalizedString(data.description, 5000) &&
+        isOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidInquiry(data) {
+      return hasOnlyAllowedFields([
+          'firstName', 'lastName', 'email', 'subject', 'message', 'status', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'firstName', 'lastName', 'email', 'subject', 'message', 'status', 'createdAt'
+        ]) &&
+        data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 100 &&
+        data.lastName is string && data.lastName.size() >= 1 && data.lastName.size() <= 100 &&
+        isValidEmail(data.email) &&
+        data.subject is string && data.subject.size() <= 200 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 5000 &&
+        data.status in ['new', 'read', 'replied'] &&
+        data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Admin registry (PII protected: users can only check their own doc; full management is admin-only)
+    match /admins/{uid} {
+      allow get: if isAuthenticated() && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidAdmin(request.resource.data) && uidUnchanged();
+      allow update: if isAdmin() &&
+        isValidAdmin(request.resource.data) &&
+        uidNotModified() &&
+        (!('createdAt' in resource.data) || areImmutableFieldsUnchanged(['createdAt']));
+      allow delete: if isAdmin();
+    }
+
+    // Site-wide portfolio settings (public read, admin-only write restricted to docId == 'main')
+    match /site_settings/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && docId == 'main' && isValidSiteSettings(request.resource.data);
+      allow delete: if isAdmin() && docId == 'main';
+    }
+
+    // Homepage hero banners (public read, admin-only write)
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidBanner(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Artworks catalog (public read, admin-only write)
+    match /artworks/{artworkId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidArtwork(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Curated artwork collections (public read, admin-only write)
+    match /collections/{collectionId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidCollection(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Press & library articles (public read, admin-only write)
+    match /articles/{articleId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidArticle(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Exhibitions & art fairs (public read, admin-only write)
+    match /exhibitions/{exhibitionId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidExhibition(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Public contact form inquiries (public create with strict validation; admin-only read/status update/delete)
+    match /inquiries/{inquiryId} {
+      allow read: if isAdmin();
+      allow create: if isValidInquiry(request.resource.data) &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time;
+      allow update: if isAdmin() &&
+        isValidInquiry(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+        areImmutableFieldsUnchanged(['firstName', 'lastName', 'email', 'subject', 'message', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Default deny all other unmatched documents and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS • Iris Sa (Phượng Nguyễn)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Auth Loading Screen -->
+  <div id="auth-loading" class="center-screen">
+    <p class="muted-label">ĐANG KẾT NỐI FIREBASE...</p>
+  </div>
+
+  <!-- Login Screen -->
+  <section id="login-screen" class="center-screen" style="display:none;">
+    <div class="login-card">
+      <div class="hairline"></div>
+      <p class="kicker">IRIS SA STUDIO · ADMIN CMS</p>
+      <h1>Quản trị nội dung website</h1>
+      <p class="login-desc">Đăng nhập bằng tài khoản quản trị Firebase (<strong>eh.hongnt@gmail.com</strong>) để chỉnh sửa mô tả, banner, tác phẩm, bộ sưu tập, tin tức thư viện và triển lãm.</p>
+
+      <button type="button" id="google-login-btn" class="btn-primary btn-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
+        Đăng nhập bằng Google
+      </button>
+
+      <div class="divider-or"><span>hoặc Email &amp; Mật khẩu</span></div>
+
+      <form id="email-login-form" class="stack-form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="login-email" required placeholder="eh.hongnt@gmail.com" />
+        </label>
+        <label class="field">
+          <span>Mật khẩu</span>
+          <input type="password" id="login-password" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn-outline btn-full">Đăng nhập</button>
+      </form>
+
+      <p id="login-error" class="error-msg" style="display:none;"></p>
+      <p class="login-back"><a href="index.html">← Quay lại website công khai</a></p>
+    </div>
+  </section>
+
+  <!-- Unauthorized Screen -->
+  <section id="unauthorized-screen" class="center-screen" style="display:none;">
+    <div class="login-card">
+      <div class="hairline"></div>
+      <p class="kicker">KHÔNG CÓ QUYỀN TRUY CẬP</p>
+      <h1>Tài khoản chưa được cấp quyền Admin</h1>
+      <p class="login-desc" id="unauthorized-email"></p>
+      <p class="login-desc">Vui lòng đăng nhập bằng tài khoản <strong>eh.hongnt@gmail.com</strong> hoặc thêm UID vào collection <code>admins</code> trong Firestore.</p>
+      <button type="button" id="unauth-logout-btn" class="btn-primary btn-full">Đăng xuất &amp; Đổi tài khoản</button>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="admin-shell" class="admin-shell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-title">Iris Sa</a>
+        <span class="brand-badge">CMS</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="side-btn active" data-tab="overview">Tổng quan</button>
+        <button type="button" class="side-btn" data-tab="settings">Mô tả, Tiểu sử &amp; CV</button>
+        <button type="button" class="side-btn" data-tab="banners">Danh sách Banner</button>
+        <button type="button" class="side-btn" data-tab="artworks">Danh sách Tác phẩm</button>
+        <button type="button" class="side-btn" data-tab="collections">Bộ sưu tập</button>
+        <button type="button" class="side-btn" data-tab="articles">Tin tức &amp; Thư viện</button>
+        <button type="button" class="side-btn" data-tab="exhibitions">Triển lãm &amp; Sự kiện</button>
+        <button type="button" class="side-btn" data-tab="inquiries">Tin nhắn Liên hệ <span id="badge-inquiries" class="pill-count" style="display:none;">0</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p id="admin-user-email" class="user-email"></p>
+        <div class="sidebar-actions">
+          <a href="index.html" target="_blank" class="btn-link">Xem web ↗</a>
+          <button type="button" id="logout-btn" class="btn-link">Đăng xuất</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="tab-content" class="tab-content"></div>
+    </main>
+  </div>
+
+  <!-- Reusable Editor Drawer / Modal -->
+  <div id="editor-modal" class="editor-backdrop" aria-hidden="true">
+    <div class="editor-dialog">
+      <div class="editor-header">
+        <h2 id="editor-title">Chỉnh sửa</h2>
+        <button type="button" id="editor-close" class="icon-close" aria-label="Close">✕</button>
+      </div>
+      <form id="editor-form" class="editor-body"></form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,21 +1,23 @@
-# Iris Sa (Phượng Nguyễn) — Artist Portfolio
+# Iris Sa (Phượng Nguyễn) — Artist Portfolio & Firebase CMS
 
-Trang web portfolio phong cách triển lãm tối giản (minimalist gallery) giới thiệu nghệ sĩ thị giác **Iris Sa (Phượng Nguyễn)** và các tác phẩm hội họa, gốm vẽ tay và sắp đặt không gian.
+Website portfolio tối giản kèm hệ thống quản trị nội dung động (Admin CMS) chạy trên **Firebase** (Cloud Firestore + Firebase Auth + Firebase Hosting).
 
-## Cấu trúc thư mục
-- `index.html` — Khung trang, header, footer và các modal (Lightbox, đọc bài viết, CV).
-- `styles.css` — Hệ thống giao diện tối giản (trắng–đen, lưới gallery, responsive cho desktop/tablet/mobile).
-- `data.js` — Toàn bộ dữ liệu tiểu sử, tác phẩm, bộ sưu tập, triển lãm, bài viết (song ngữ **VI / EN**). Chỉ cần chỉnh file này để cập nhật nội dung.
-- `app.js` — Điều hướng trang, lọc tác phẩm, slideshow, lightbox xem ảnh phóng to và chuyển đổi ngôn ngữ.
-- `assets/images/` — Ảnh tác phẩm và không gian triển lãm.
+- **Website công khai:** https://irissa.web.app
+- **Trang quản trị (Admin CMS):** https://irissa.web.app/admin
+- **Firebase Project:** `iris-sa-art` (tài khoản `eh.hongnt@gmail.com`)
 
-## Chạy thử trên máy cá nhân
+## Tính năng quản lý động trên Firebase
+Đăng nhập vào `/admin` bằng tài khoản Google **`eh.hongnt@gmail.com`** để trực tiếp cập nhật:
+1. **Mô tả, Tiểu sử, Ghi chú giám tuyển, Thông báo triển lãm nổi bật, Footer & CV** (`site_settings/main`)
+2. **Danh sách Banner Hero** (`banners`)
+3. **Danh sách Tác phẩm** (`artworks`) — hỗ trợ tải ảnh từ máy tính (tự nén miễn phí), dán link ảnh hoặc chọn ảnh có sẵn
+4. **Bộ sưu tập** (`collections`)
+5. **Tin tức & Thư viện** (`articles`)
+6. **Triển lãm & Hội chợ nghệ thuật** (`exhibitions`)
+7. **Tin nhắn Liên hệ** (`inquiries`) — tự động lưu khi khách gửi biểu mẫu ở trang `/contact`
+
+## Deploy lại sau khi chỉnh sửa code
 ```bash
-python3 -m http.server 8080
+npx -y firebase-tools@latest deploy --only hosting --project iris-sa-art
+npx -y firebase-tools@latest deploy --only firestore:rules --project iris-sa-art
 ```
-Sau đó mở `http://localhost:8080`.
-
-## Đưa web lên internet miễn phí (không cần mua domain)
-Vì đây là website tĩnh thuần HTML/CSS/JS (không cần build), bạn có thể deploy trong vài chục giây:
-1. **Netlify Drop:** Truy cập https://app.netlify.com/drop và kéo-thả thẳng thư mục `iris-sa-portfolio` vào trình duyệt → nhận ngay link `*.netlify.app`.
-2. **Vercel / Cloudflare Pages / GitHub Pages:** Đẩy thư mục lên GitHub rồi kết nối với Vercel (`*.vercel.app`), Cloudflare Pages (`*.pages.dev`) hoặc bật GitHub Pages (`*.github.io`).
