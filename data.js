@@ -107,7 +107,7 @@ const SITE_DATA = {
         sendAnother: "Gửi tin nhắn khác"
       },
       footer: {
-        studioLabel: "Studio",
+        studioLabel: "Địa chỉ",
         studioAddress: "Hà Nội · Việt Nam",
         representation: "Thực hành hội họa & gốm đương đại",
         contactLabel: "Liên hệ & Mạng xã hội",
@@ -217,7 +217,7 @@ const SITE_DATA = {
         sendAnother: "Send another message"
       },
       footer: {
-        studioLabel: "Studio",
+        studioLabel: "Location",
         studioAddress: "Hanoi · Vietnam",
         representation: "Contemporary Painting & Ceramics",
         contactLabel: "Email & Social",

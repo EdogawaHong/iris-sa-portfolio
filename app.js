@@ -6,6 +6,7 @@
     heroIndex: 0,
     heroTimer: null,
     activeFilter: "all",
+    featuredVisibleCount: 12,
     announcementView: 0,
     lightboxItems: [],
     lightboxIndex: 0
@@ -171,14 +172,13 @@
           </div>
         </section>
 
-        <!-- 3. FEATURED WORKS (5×2 Grid) -->
+        <!-- 3. FEATURED WORKS (5×2 Grid + View More button at bottom) -->
         <section class="home-featured">
           <div class="container">
             <div class="section-header-row">
               <div class="section-header-left">
                 <div class="hairline-rule"></div>
                 <h2 class="section-label">${t("home.featuredLabel")}</h2>
-                <a href="#/featured-works" class="underline-link">${t("home.viewAll")}</a>
               </div>
             </div>
 
@@ -195,6 +195,13 @@
                 </button>`
                 )
                 .join("")}
+            </div>
+
+            <div class="featured-bottom-cta">
+              <a href="#/featured-works" class="gallery-more-btn">
+                <span>${t("home.readMore")}</span>
+                ${ARROW_SVG}
+              </a>
             </div>
           </div>
         </section>
@@ -395,19 +402,10 @@
                 </ul>
               </div>
             </div>
-
-            <div class="cv-cta-row">
-              <button type="button" class="arrow-link" id="open-cv-about">
-                ${t("about.downloadCv")} ${ARROW_SVG}
-              </button>
-            </div>
           </div>
         </section>
       </div>
     `;
-
-    const cvBtn = document.getElementById("open-cv-about");
-    if (cvBtn) cvBtn.addEventListener("click", openCvModal);
   }
 
   function renderFeaturedWorks() {
@@ -422,6 +420,9 @@
       state.activeFilter === "all"
         ? LIVE_DATA.artworks
         : LIVE_DATA.artworks.filter((w) => w.category === state.activeFilter);
+
+    const visibleWorks = filteredWorks.slice(0, state.featuredVisibleCount);
+    const remaining = filteredWorks.length - visibleWorks.length;
 
     appEl.innerHTML = `
       <div class="page-enter">
@@ -443,7 +444,7 @@
             </div>
 
             <div class="featured-3col-grid">
-              ${filteredWorks
+              ${visibleWorks
                 .map(
                   (work, idx) => `
                 <article class="museum-card" data-work-idx="${idx}">
@@ -460,6 +461,17 @@
                 )
                 .join("")}
             </div>
+
+            ${
+              remaining > 0
+                ? `<div class="featured-bottom-cta">
+                    <button type="button" class="gallery-more-btn" id="load-more-works-btn">
+                      <span>${t("home.readMore")} (${remaining})</span>
+                      ${ARROW_SVG}
+                    </button>
+                  </div>`
+                : ""
+            }
           </div>
         </section>
       </div>
@@ -468,9 +480,18 @@
     appEl.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeFilter = btn.dataset.filter;
+        state.featuredVisibleCount = 12;
         renderFeaturedWorks();
       });
     });
+
+    const loadMoreBtn = document.getElementById("load-more-works-btn");
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", () => {
+        state.featuredVisibleCount += 12;
+        renderFeaturedWorks();
+      });
+    }
 
     appEl.querySelectorAll("[data-work-idx]").forEach((card) => {
       card.addEventListener("click", () => {
@@ -965,7 +986,8 @@
     });
   });
 
-  document.getElementById("open-cv-footer").addEventListener("click", openCvModal);
+  const openCvFooterBtn = document.getElementById("open-cv-footer");
+  if (openCvFooterBtn) openCvFooterBtn.addEventListener("click", openCvModal);
 
   // Lightbox controls
   document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
