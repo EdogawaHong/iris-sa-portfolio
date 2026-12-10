@@ -313,6 +313,29 @@ export async function seedInitialPortfolio(baseData) {
   const settings = buildDefaultSettings(baseData);
   await saveSettings(settings);
 
+  // Clean stale docs before re-seeding so old demo placeholder IDs don't linger
+  const clearStale = async (colName, keepIds) => {
+    const snap = await getDocs(collection(db, colName));
+    const keepSet = new Set(keepIds);
+    await Promise.all(
+      snap.docs.filter((d) => !keepSet.has(d.id)).map((d) => deleteDoc(doc(db, colName, d.id)))
+    );
+  };
+
+  const bannerIds = baseData.heroSlides.map((_, idx) => `banner-${idx + 1}`);
+  const workIds = baseData.artworks.map((w) => w.id);
+  const colIds = baseData.collections.map((c) => c.slug);
+  const artIds = baseData.articles.map((a) => a.id);
+  const exhIds = baseData.exhibitionsList.map((e) => e.id);
+
+  await Promise.all([
+    clearStale("banners", bannerIds),
+    clearStale("artworks", workIds),
+    clearStale("collections", colIds),
+    clearStale("articles", artIds),
+    clearStale("exhibitions", exhIds)
+  ]);
+
   await Promise.all(
     baseData.heroSlides.map((slide, idx) =>
       setDoc(doc(db, "banners", `banner-${idx + 1}`), {
@@ -330,12 +353,12 @@ export async function seedInitialPortfolio(baseData) {
   await Promise.all(
     baseData.artworks.map((work, idx) =>
       setDoc(doc(db, "artworks", work.id), {
-        order: idx + 1,
+        order: work.order ?? idx + 1,
         image: work.image,
         fullImage: work.fullImage || work.image,
         category: work.category,
         collectionSlug: work.collection || "",
-        featuredOnHome: true,
+        featuredOnHome: work.featuredOnHome !== false,
         title: work.title,
         medium: work.medium,
         dimensions: work.dimensions,

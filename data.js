@@ -1,5 +1,7 @@
-// Portfolio data for contemporary Vietnamese visual artist Iris Sa (Phượng Nguyễn)
-// Images use the 5 provided photographs + clean borderless crops for gallery demo display.
+// Complete Portfolio Data for Contemporary Vietnamese Artist Iris Sa (Phượng Nguyễn)
+// All 34 artworks & metadata mapped directly from:
+// 1) Official Exhibition Catalogue "Where Shadows Breathe" (Mơ Art Space, curated by Đỗ Tường Linh)
+// 2) Artist high-resolution artwork archive (Google Drive JPG folder)
 
 const SITE_DATA = {
   artist: {
@@ -23,10 +25,10 @@ const SITE_DATA = {
       home: {
         aboutLabel: "GIỚI THIỆU",
         aboutLead:
-          "Iris Sa (Phượng Nguyễn, sinh năm 1998 tại Hà Nội) là nghệ sĩ thị giác đương đại. Rẽ hướng sang nghệ thuật từ cuối năm 2022, thực hành hội họa và gốm của cô nằm ở giao điểm giữa hiện thực huyền ảo, thế giới giấc mơ và những hình dung mang tính vũ trụ học.",
+          "Thực hành của Iris Sa (Phượng Nguyễn, sinh năm 1998 tại Hà Nội) được xây dựng trên sự giao thoa giữa hiện thực huyền ảo, giấc mơ và những hình thức tưởng tượng mang tính vũ trụ học — nơi phụ nữ, động vật, thực vật và các sinh thể lai cùng tồn tại trong hội họa sơn dầu và gốm vẽ tay.",
         readMore: "XEM THÊM",
         featuredLabel: "TÁC PHẨM TIÊU BIỂU",
-        viewAll: "Xem tất cả",
+        viewAll: "Xem tất cả (37 tác phẩm)",
         newsroomLabel: "TIN TỨC & BÀI VIẾT",
         viewAllArticlesPrefix: "Xem toàn bộ bài viết",
         here: "tại đây",
@@ -42,42 +44,42 @@ const SITE_DATA = {
         galleryView3: "ART021 Thượng Hải"
       },
       about: {
-        label: "TIỂU SỬ NGHỆ SĨ",
+        label: "TIỂU SỬ & TUYÊN NGÔN NGHỆ THUẬT",
         title: "Iris Sa (Phượng Nguyễn)",
         subtitle: "Sinh năm 1998 · Sống và làm việc tại Hà Nội, Việt Nam",
         bioParagraphs: [
-          "Iris Sa (tên thật là Phượng Nguyễn, sinh năm 1998) là nữ nghệ sĩ thị giác đương đại hiện sinh sống và sáng tác tại Hà Nội. Từng theo học ngành thời trang trước khi chính thức rẽ hướng sang thực hành nghệ thuật thị giác vào cuối năm 2022, cô nhanh chóng định hình một ngôn ngữ tạo hình riêng biệt, đậm chất thơ và giàu nội lực dù không đi qua lối mòn đào tạo hàn lâm truyền thống.",
-          "Thực hành của Iris Sa trải rộng từ tranh sơn dầu khổ lớn đến các tác phẩm gốm vẽ tay và sắp đặt không gian. Tác phẩm của cô mở ra một cõi chập chờn giờ chạng vạng — nơi hiện thực huyền ảo giao thoa với những giấc mơ và trí tưởng tượng vũ trụ học. Qua hình ảnh người phụ nữ, loài chim nước (cò, thiên nga, vịt), lá sen và những sinh thể lai mang mặt nạ cáo hay đôi cánh, cô kiến tạo một thứ thần thoại cá nhân để khảo sát bản thể, ký ức, thân phận nữ giới và sợi dây liên kết sâu thẳm giữa con người với tự nhiên.",
-          "Thế giới tạo hình của cô thường xuyên đối thoại với văn chương viết về điều kiện tồn tại và thân xác nữ giới — gợi nhắc tinh thần của tiểu thuyết “I Who Have Never Known Men” (Jacqueline Harpman) hay “My Dreadful Body” (Egana Djabbarova). Bằng lớp màu lam trầm, tím sương và ánh sáng phát lộ từ bóng tối, mỗi bức họa và bình gốm của Iris Sa như một thực thể sống biết thở trong tĩnh lặng."
+          "Iris Sa (Phượng Nguyễn, sinh năm 1998) là nghệ sĩ thị giác đang sinh sống và làm việc tại Hà Nội, Việt Nam. Thực hành của cô khám phá sự giao thoa giữa chủ nghĩa hiện thực huyền ảo và thế giới của những giấc mơ, với mối quan tâm xuyên suốt tới tiềm thức, trạng thái vô thức trong khi ngủ và khả năng kiến tạo những thế giới song song.",
+          "Nguồn cảm hứng sâu sắc khác của Iris Sa đến từ nghệ thuật đương đại châu Á, nơi cô dành nhiều thời gian tìm hiểu vùng giao thoa giữa thực tại và thần thoại cũng như khái niệm thuyết vật linh (animism). Trong các tác phẩm hội họa sơn dầu và gốm nung vẽ tay, con người, động vật, thực vật và những sinh thể lai có thể chuyển hóa màu da, tính cách, bản chất hay thậm chí cả loài.",
+          "Iris Sa xem mỗi tác phẩm như một “cuộc đối thoại nội tâm” — nơi cô khảo sát bản thể, ký ức gia đình, hình ảnh người mẹ và thân phận người phụ nữ Á Đông bằng cách trượt qua nhiều lớp nhân cách. “Nghệ thuật cho phép tôi đối diện với cảm xúc, tìm thấy bản ngã và tạo ra vũ trụ học của riêng mình — nơi người phụ nữ và vạn vật luôn được trân trọng và tôn kính.”"
         ],
-        curatorialLabel: "GÓC NHÌN GIÁM TUYỂN",
-        curatorialHeading: "Về thế giới của Iris Sa",
+        curatorialLabel: "GÓC NHÌN GIÁM TUYỂN · ĐỖ TƯỜNG LINH",
+        curatorialHeading: "Kiến tạo một vũ trụ nữ tính",
         curatorialQuote:
-          "“Trong tranh và gốm của Iris Sa, bóng tối không phải là khoảng trống của nỗi sợ, mà là một sinh cảnh màu mỡ nơi ký ức, bản năng và những sinh thể mộng du cùng cất tiếng thở. Cô dẫn người xem bước qua lằn ranh mong manh giữa thực tại và huyền thoại.”",
-        curatorialAuthor: "— Trích ghi chú giám tuyển cho triển lãm “Nơi bóng tối thở” (Where Shadows Breathe)",
+          "“Thế giới ấy không được tìm thấy. Nó được tạo ra. Và chính hành động tạo ra thế giới đó trở thành cách Iris Sa hiểu về sự tồn tại của mình.”",
+        curatorialAuthor: "— Đỗ Tường Linh, trích bài viết giám tuyển “Kiến tạo một vũ trụ nữ tính” (Catalogue Where Shadows Breathe)",
         soloTitle: "Triển lãm cá nhân",
         groupTitle: "Triển lãm nhóm & Hội chợ nghệ thuật",
         downloadCv: "Xem / Tải CV nghệ sĩ (PDF)"
       },
       featured: {
         label: "TÁC PHẨM TIÊU BIỂU",
-        intro: "Tuyển tập hội họa khổ lớn, tác phẩm gốm vẽ tay và không gian sắp đặt của Iris Sa (2024–2026). Nhấn vào từng tác phẩm để xem kích thước đầy đủ.",
+        intro: "Danh mục đầy đủ 34 tác phẩm sơn dầu và gốm vẽ tay từ triển lãm cá nhân “Nơi bóng tối thở” (Where Shadows Breathe, 2023–2026) cùng ảnh không gian trưng bày. Nhấn vào từng tác phẩm để xem kích thước đầy đủ và chú giải từ catalogue.",
         filters: {
           all: "Tất cả",
-          painting: "Hội họa",
-          ceramic: "Gốm & Điêu khắc",
-          installation: "Sắp đặt & Triển lãm"
+          painting: "Hội họa (29)",
+          ceramic: "Gốm & Điêu khắc (5)",
+          installation: "Sắp đặt & Triển lãm (3)"
         }
       },
       collections: {
         label: "BỘ SƯU TẬP",
-        intro: "Các chuỗi sáng tác theo chủ đề và triển lãm của Iris Sa. Chọn một bộ sưu tập để khám phá không gian trưng bày chi tiết.",
+        intro: "Các chuỗi sáng tác theo chủ đề và giai đoạn của Iris Sa (2023–2026). Chọn một bộ sưu tập để khám phá không gian trưng bày chi tiết.",
         backToCollections: "QUAY LẠI BỘ SƯU TẬP",
         worksCount: "tác phẩm"
       },
       library: {
-        label: "THƯ VIỆN & BÁO CHÍ",
-        newsroom: "BÀI VIẾT & PHÊ BÌNH",
+        label: "THƯ VIỆN & CATALOGUE",
+        newsroom: "BÀI VIẾT GIÁM TUYỂN & TUYÊN NGÔN",
         pressLinksTitle: "BÁO CHÍ & TƯ LIỆU NỔI BẬT",
         readMore: "ĐỌC BÀI VIẾT",
         viewSource: "XEM THÔNG TIN"
@@ -101,7 +103,7 @@ const SITE_DATA = {
         message: "Nội dung lời nhắn",
         submit: "Gửi tin nhắn",
         successTitle: "Cảm ơn bạn đã liên hệ.",
-        successText: "Tin nhắn của bạn đã được ghi nhận trên bản demo. Khi xuất bản chính thức, biểu mẫu này có thể kết nối trực tiếp tới email của nghệ sĩ (qua Formspree hoặc Web3Forms) hoàn toàn miễn phí.",
+        successText: "Tin nhắn của bạn đã được lưu vào hệ thống quản trị studio Iris Sa.",
         sendAnother: "Gửi tin nhắn khác"
       },
       footer: {
@@ -112,7 +114,7 @@ const SITE_DATA = {
         inquiryLink: "Gửi yêu cầu sưu tầm / triển lãm",
         cvLabel: "Hồ sơ nghệ sĩ",
         downloadCv: "Xem / Tải CV nghệ sĩ",
-        copyright: "©2026 Iris Sa (Phượng Nguyễn). Bảo lưu mọi quyền. Bản xem trước Portfolio."
+        copyright: "©2026 Iris Sa (Phượng Nguyễn). Bảo lưu mọi quyền."
       },
       modal: {
         printCv: "In / Lưu PDF",
@@ -133,10 +135,10 @@ const SITE_DATA = {
       home: {
         aboutLabel: "ABOUT",
         aboutLead:
-          "Iris Sa (Phượng Nguyễn, b. 1998 in Hanoi) is a contemporary Vietnamese visual artist. Turning to painting and ceramics in late 2022, her practice inhabits the threshold between magical realism, dreamscapes, and cosmological imagination.",
+          "The practice of Iris Sa (Phuong Nguyen, b. 1998 in Hanoi) is grounded in an intersection of magical realism, dreams, and cosmological imagination—constructing worlds across oil painting and hand-painted ceramics where women, animals, plants, and hybrid beings coexist beyond fixed laws of reality.",
         readMore: "READ MORE",
         featuredLabel: "FEATURED WORKS",
-        viewAll: "View all",
+        viewAll: "View all (37 works)",
         newsroomLabel: "NEWSROOM",
         viewAllArticlesPrefix: "View all articles",
         here: "here",
@@ -152,42 +154,42 @@ const SITE_DATA = {
         galleryView3: "ART021 Shanghai"
       },
       about: {
-        label: "BIOGRAPHY",
+        label: "BIOGRAPHY & ARTIST STATEMENT",
         title: "Iris Sa (Phượng Nguyễn)",
         subtitle: "Born 1998 · Lives and works in Hanoi, Vietnam",
         bioParagraphs: [
-          "Iris Sa (born Phượng Nguyễn, 1998) is a Hanoi-based contemporary visual artist. After studying fashion, she pivoted to visual art in late 2022, rapidly establishing an unmistakable painterly voice defined by poetic restraint, mythic atmosphere, and psychological depth.",
-          "Working across large-scale oil paintings on canvas, hand-painted glazed ceramics, and spatial installations, Iris Sa builds twilight realms where magical realism merges with dreamscapes and alternative cosmologies. Populated by female figures, waterfowl, lotus leaves, and winged or fox-masked hybrid beings, her personal mythology investigates identity, memory, womanhood, and the porous bond between human bodies and the natural world.",
-          "Her visual narratives converse with contemporary literature on female embodiment and existential solitude—echoing works such as Jacqueline Harpman’s “I Who Have Never Known Men” and Egana Djabbarova’s “My Dreadful Body”. Through luminous layers of nocturnal indigo, misty violet, and emerald teal, her canvases and ceramic vessels seem to breathe quietly within the dark."
+          "Iris Sa (Phuong Nguyen, b. 1998) is an artist based in Hanoi, Vietnam. She explores the intersection of magical realism and the world of dreams, sharing a core interest in the subconscious, dreaming, and the creation of new worlds through an ongoing inquiry into our sleeping unconsciousness.",
+          "Another deep source of inspiration for her is contemporary Asian art, where she explores the territory between reality and mythology as well as the concept of animism. Across her large-scale oil paintings and hand-painted glazed ceramics, humans, animals, and plants can all shift their skin, temperament, essence, or even their very species.",
+          "Iris Sa views each artwork as an inner dialogue—a way to explore her own being by gliding through multiple layers of personality while reflecting on family memory, motherhood, and Asian womanhood. “Art allows me to confront my emotions, discover my true self, and construct my very own cosmology—where women and all living things are always cherished and revered.”"
         ],
-        curatorialLabel: "CURATORIAL NOTE",
-        curatorialHeading: "On the world of Iris Sa",
+        curatorialLabel: "CURATORIAL ESSAY · ĐỖ TƯỜNG LINH",
+        curatorialHeading: "Constructing a Feminine Cosmos",
         curatorialQuote:
-          "“In Iris Sa’s paintings and ceramics, darkness is never an empty void—it is a fertile habitat where memory, instinct, and dreamlike creatures quietly inhale. She invites viewers across the delicate frontier between lived reality and personal myth.”",
-        curatorialAuthor: "— Exhibition note for “Where Shadows Breathe” (Nơi bóng tối thở)",
+          "“This world is not found. It is made. And it is precisely through the act of making this world that Iris Sa comes to understand her own existence.”",
+        curatorialAuthor: "— Do Tuong Linh, from “Constructing a Feminine Cosmos” (Where Shadows Breathe Catalogue)",
         soloTitle: "Solo Exhibitions",
         groupTitle: "Group Exhibitions & Art Fairs",
         downloadCv: "View / Print Artist CV (PDF)"
       },
       featured: {
         label: "FEATURED WORKS",
-        intro: "Selected large-scale oil paintings, hand-painted ceramics, and exhibition installations by Iris Sa (2024–2026). Click any work to inspect full resolution.",
+        intro: "Complete archive of 34 oil paintings and hand-painted ceramics from the solo exhibition “Where Shadows Breathe” (2023–2026), together with exhibition installation views. Click any artwork for full-resolution inspection and catalogue notes.",
         filters: {
           all: "All Works",
-          painting: "Paintings",
-          ceramic: "Ceramics",
-          installation: "Installations"
+          painting: "Paintings (29)",
+          ceramic: "Ceramics (5)",
+          installation: "Installations (3)"
         }
       },
       collections: {
         label: "COLLECTIONS",
-        intro: "Thematic painting series, ceramic editions, and exhibition archives by Iris Sa. Select a series to enter its dedicated viewing room.",
+        intro: "Thematic painting series, sculptural ceramics, and exhibition archives by Iris Sa (2023–2026). Select a series to enter its viewing room.",
         backToCollections: "BACK TO COLLECTIONS",
         worksCount: "works"
       },
       library: {
-        label: "LIBRARY & PRESS",
-        newsroom: "NEWSROOM",
+        label: "LIBRARY & CATALOGUE",
+        newsroom: "CURATORIAL ESSAYS & STATEMENT",
         pressLinksTitle: "SELECTED PRESS & PUBLICATIONS",
         readMore: "READ MORE",
         viewSource: "VIEW MORE"
@@ -211,7 +213,7 @@ const SITE_DATA = {
         message: "Write a message",
         submit: "Submit",
         successTitle: "Thank you for your message.",
-        successText: "Your inquiry has been recorded in this demo preview. When published live, this form can forward directly to the artist’s email for free via Formspree or Web3Forms.",
+        successText: "Your inquiry has been saved to Iris Sa’s studio archive.",
         sendAnother: "Send another message"
       },
       footer: {
@@ -222,7 +224,7 @@ const SITE_DATA = {
         inquiryLink: "Collector & Exhibition Inquiries",
         cvLabel: "Curriculum Vitae",
         downloadCv: "View / Download Artist CV",
-        copyright: "©2026 Iris Sa (Phượng Nguyễn). All rights reserved. Demo Portfolio."
+        copyright: "©2026 Iris Sa (Phượng Nguyễn). All rights reserved."
       },
       modal: {
         printCv: "Print / Save PDF",
@@ -236,191 +238,680 @@ const SITE_DATA = {
       image: "assets/images/installation-triptych.jpg",
       alt: "Where Shadows Breathe — Triptych and Ceramic Installation View, Mơ Art Space",
       quote: {
-        vi: "Trong khoảng chập chờn giữa thực và mơ,\nbóng tối bắt đầu thở.",
-        en: "In the twilight between the real and the dreamed,\nshadows begin to breathe."
+        vi: "Thế giới ấy không được tìm thấy.\nNó được tạo ra.",
+        en: "This world is not found.\nIt is made."
       },
       caption: {
-        vi: "Triển lãm cá nhân “Nơi bóng tối thở” — Mơ Art Space, Hà Nội",
+        vi: "Triển lãm cá nhân “Nơi bóng tối thở” (Where Shadows Breathe) — Mơ Art Space, Hà Nội",
         en: "Solo Exhibition “Where Shadows Breathe” — Mơ Art Space, Hanoi"
       }
     },
     {
-      image: "assets/images/installation-nocturne.jpg",
-      alt: "Nocturnal Painting and Painted Ceramic Vessels Installation View",
+      image: "assets/images/works/20-where-shadows-breathe-02.jpg",
+      alt: "Nơi bóng tối thở 02 / Where Shadows Breathe 02 — Oil on canvas, 175 x 405 cm, 2026",
       quote: {
-        vi: "Mỗi hình hài là một ký ức đang hóa thân\ngiữa dòng chảy của tự nhiên và huyền thoại.",
-        en: "Every figure is a memory in metamorphosis\nbetween nature and personal myth."
+        vi: "Trong khoảng chập chờn giữa thực và mơ,\nbóng tối bắt đầu thở.",
+        en: "In the twilight between reality and dream,\nshadows begin to breathe."
       },
       caption: {
-        vi: "Hội họa & Sắp đặt gốm vẽ tay — Iris Sa",
-        en: "Oil Painting & Hand-Painted Ceramics Installation — Iris Sa"
+        vi: "Nơi bóng tối thở 02 (Where Shadows Breathe 02) · Sơn dầu trên toan, 175 × 405 cm, 2026",
+        en: "Where Shadows Breathe 02 · Oil on canvas, 175 × 405 cm, 2026"
       }
     },
     {
-      image: "assets/images/exhibition-art021.jpg",
-      alt: "ART021 Shanghai Contemporary Art Fair Exhibition View",
+      image: "assets/images/works/17-within-that-water-softly.jpg",
+      alt: "Trong mặt nước ấy, rất khẽ / Within That Water, Softly — Oil on canvas, 135 x 350 cm, 2026",
       quote: {
-        vi: "Thế giới chạng vạng nơi những giấc mơ\nđối thoại cùng thân phận và vũ trụ.",
-        en: "A dusk horizon where inner dreams\nconverse with embodiment and cosmos."
+        vi: "Ranh giới giữa cơ thể và cảnh quan,\ngiữa con người và tự nhiên dần trở nên mơ hồ.",
+        en: "The boundary between body and landscape,\nbetween the human and the natural, softly dissolves."
       },
       caption: {
-        vi: "Không gian trưng bày tại ART021 Shanghai Contemporary Art Fair",
-        en: "Exhibition View at ART021 Shanghai Contemporary Art Fair"
+        vi: "Trong mặt nước ấy, rất khẽ (Within That Water, Softly) · Sơn dầu trên toan, 135 × 350 cm, 2026",
+        en: "Within That Water, Softly · Oil on canvas, 135 × 350 cm, 2026"
       }
     }
   ],
 
-  // 10 curated entries for 5x2 Homepage Featured Grid & 3-column Featured Works page
-  // Thoughtfully uses the 5 uploaded photographs + clean detail crops for a cohesive gallery demo.
+  // Complete 37-work catalogue: 29 oil paintings + 5 hand-painted ceramics + 3 exhibition installation views
   artworks: [
+    // --- Monumental & Key Paintings from "Where Shadows Breathe" ---
     {
-      id: "where-shadows-breathe-triptych",
-      image: "assets/images/painting-triptych-waves.jpg",
-      fullImage: "assets/images/installation-triptych.jpg",
+      id: "20-where-shadows-breathe-02",
+      order: 1,
+      image: "assets/images/works/20-where-shadows-breathe-02.jpg",
+      fullImage: "assets/images/works/20-where-shadows-breathe-02.jpg",
       category: "painting",
       collection: "where-shadows-breathe",
-      title: { vi: "Nơi bóng tối thở (Bộ ba)", en: "Where Shadows Breathe (Triptych)" },
-      medium: { vi: "Sơn dầu trên toan (3 tấm)", en: "Oil on canvas (Triptych)" },
-      dimensions: "180 × 420 cm",
+      featuredOnHome: true,
+      title: { vi: "Nơi bóng tối thở 02", en: "Where Shadows Breathe 02" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 405 cm",
       year: "2026",
       note: {
-        vi: "Tác phẩm trung tâm tại triển lãm cá nhân “Nơi bóng tối thở”, Mơ Art Space, Hà Nội.",
-        en: "Centerpiece triptych from the debut solo exhibition “Where Shadows Breathe” at Mơ Art Space, Hanoi."
+        vi: "Tác phẩm khổ lớn trung tâm (175 × 405 cm) của triển lãm cá nhân “Nơi bóng tối thở” tại Mơ Art Space, Hà Nội.",
+        en: "Monumental centerpiece canvas (175 × 405 cm) from the debut solo exhibition “Where Shadows Breathe” at Mơ Art Space, Hanoi."
       }
     },
     {
-      id: "winged-offering",
-      image: "assets/images/painting-winged-offering.jpg",
-      fullImage: "assets/images/painting-winged-offering.jpg",
-      category: "painting",
-      collection: "nocturnal-lotus",
-      title: { vi: "Lời dâng dưới trăng khuyết", en: "Offering Beneath the Crescent" },
-      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
-      dimensions: "140 × 110 cm",
-      year: "2025",
-      note: {
-        vi: "Sinh thể có cánh mang mặt nạ cáo trao đóa sen trắng phát sáng trong không gian huyền ảo về tình mẫu tử và sự chở che.",
-        en: "A winged fox-masked being offers a luminous white lotus in a nocturnal allegory of tenderness and shelter."
-      }
-    },
-    {
-      id: "lotus-pond-nocturne",
-      image: "assets/images/painting-lotus-pond.jpg",
-      fullImage: "assets/images/painting-lotus-pond.jpg",
-      category: "painting",
-      collection: "nocturnal-lotus",
-      title: { vi: "Đầm sen giờ chạng vạng", en: "Twilight Lotus Sanctuary" },
-      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
-      dimensions: "130 × 170 cm",
-      year: "2025",
-      note: {
-        vi: "Trưng bày tại ART021 Shanghai Contemporary Art Fair; đối thoại giữa hình thể nữ, cò trắng và sinh thể ánh sáng.",
-        en: "Exhibited at ART021 Shanghai Contemporary Art Fair; a nocturnal dialogue between female figures, cranes, and bioluminescent forms."
-      }
-    },
-    {
-      id: "ceramics-serpentine",
-      image: "assets/images/ceramics-installation.jpg",
-      fullImage: "assets/images/ceramics-installation.jpg",
-      category: "ceramic",
-      collection: "painted-ceramics",
-      title: { vi: "Dòng chảy của năm chiếc bình", en: "River of Five Vessels" },
-      medium: { vi: "Gốm vẽ men thủ công & bục sắp đặt", en: "Hand-painted glazed ceramics & plinth" },
-      dimensions: "Kích thước biến thiên / Dimensions variable",
-      year: "2026",
-      note: {
-        vi: "Chuỗi 5 bình gốm vẽ tay uốn lượn theo đường cong sàn triển lãm, tiếp nối câu chuyện huyền ảo từ tranh ra không gian ba chiều.",
-        en: "Five hand-painted glazed ceramic vessels arranged along a serpentine floor plinth, extending painterly myths into three-dimensional space."
-      }
-    },
-    {
-      id: "fox-mask-shore",
-      image: "assets/images/painting-fox-reclining.jpg",
-      fullImage: "assets/images/installation-nocturne.jpg",
+      id: "17-within-that-water-softly",
+      order: 2,
+      image: "assets/images/works/17-within-that-water-softly.jpg",
+      fullImage: "assets/images/works/17-within-that-water-softly.jpg",
       category: "painting",
       collection: "where-shadows-breathe",
-      title: { vi: "Giấc nghỉ bên bờ núi lam", en: "Reclining by the Indigo Ridge" },
-      medium: { vi: "Sơn dầu trên toan, khung bạc", en: "Oil on canvas, custom silver frame" },
-      dimensions: "110 × 150 cm",
+      featuredOnHome: true,
+      title: { vi: "Trong mặt nước ấy, rất khẽ", en: "Within That Water, Softly" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "135 × 350 cm",
       year: "2026",
       note: {
-        vi: "Nhân vật mang mặt nạ cáo nghỉ ngơi bên hồ núi chạng vạng giữa muôn hoa tím và cánh chim lam.",
-        en: "A fox-masked figure resting against twilight mountains amidst violet flora and a hovering bird."
+        vi: "Nước và biển trở thành một phần khuôn mặt người phụ nữ vô danh — có thể là Mẹ Tự nhiên hay thực thể khởi sinh vũ trụ, gợi nhắc sự sinh nở, tái sinh và thanh tẩy.",
+        en: "Water and sea merge into the face of an anonymous woman—perhaps Mother Nature or a primordial origin—evoking birth, regeneration, amniotic shelter, and purification."
       }
     },
     {
-      id: "egg-vessel-iridescent",
-      image: "assets/images/ceramic-egg-vessel.jpg",
-      fullImage: "assets/images/ceramic-egg-vessel.jpg",
+      id: "10-between-flesh-and-dream",
+      order: 3,
+      image: "assets/images/works/10-between-flesh-and-dream.jpg",
+      fullImage: "assets/images/works/10-between-flesh-and-dream.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: true,
+      title: { vi: "Giữa da thịt và giấc mơ", en: "Between Flesh and Dream" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 135 cm",
+      year: "2023",
+      note: {
+        vi: "“Làm sao vượt sinh tử / Đạt được thân Kim Cương...” — Người phụ nữ nửa người nửa thú mang đôi cánh nhẹ nhàng trao bông hoa trắng cho đứa trẻ trong lòng người mẹ; cơ thể, thiên nhiên và giấc mơ đan xen không tách biệt.",
+        en: "“How to transcend birth and death, to attain the Diamond body?” — A winged hybrid figure gently offers a white lotus to a child in its mother’s arms, dissolving the boundary between body, nature, and dream."
+      }
+    },
+    {
+      id: "07-the-mirror-of-illusions",
+      order: 4,
+      image: "assets/images/works/07-the-mirror-of-illusions.jpg",
+      fullImage: "assets/images/works/07-the-mirror-of-illusions.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: true,
+      title: { vi: "Gương huyễn mộng", en: "The Mirror of Illusions" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 125 cm",
+      year: "2023",
+      note: {
+        vi: "“Chánh niệm là đài gương / Gương soi hình tứ đại...” — Chúng ta luôn mơ về một phép lạ trên không khí hay mặt nước mà quên rằng hiện thực xung quanh mới đáng trân trọng nhất. Linh hồn của vịt xuất hiện để đánh thức và nhắc nhớ về chân như.",
+        en: "“Mindfulness is the mirror-altar, reflecting the four great elements...” — The duck’s spirit appears to awaken us from chasing distant miracles, reminding us that the mirror of mindfulness reflects suchness (tathatā)."
+      }
+    },
+    {
+      id: "09-is-there-anybody-out-there",
+      order: 5,
+      image: "assets/images/works/09-is-there-anybody-out-there.jpg",
+      fullImage: "assets/images/works/09-is-there-anybody-out-there.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: true,
+      title: { vi: "Có ai ở ngoài đó không?", en: "Is There Anybody Out There?" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 135 cm",
+      year: "2023",
+      note: {
+        vi: "Nơi không có ranh giới rạch ròi giữa sự sống và cái chết, dịu dàng và đe dọa, cái đẹp và sự dị dạng — hoa vẫn nở ra từ những nhánh cây có gai xuyên qua thân thể.",
+        en: "Where tenderness and threat, pleasure and pain, beauty and monstrosity intertwine without fixed boundaries—flowers blooming directly from thorned branches."
+      }
+    },
+    {
+      id: "19-sacred-bloom",
+      order: 6,
+      image: "assets/images/works/19-sacred-bloom.jpg",
+      fullImage: "assets/images/works/19-sacred-bloom.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: true,
+      title: { vi: "Sự nở rộ thiêng liêng", en: "Sacred Bloom" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 270 cm",
+      year: "2024",
+      note: {
+        vi: "Tác phẩm khổ lớn (175 × 270 cm) nằm trong triển lãm cá nhân “Nơi bóng tối thở” (Catalogue trang 15).",
+        en: "Large-scale canvas (175 × 270 cm) featured in the “Where Shadows Breathe” exhibition catalogue (page 15)."
+      }
+    },
+    {
+      id: "18-the-eternal-bond",
+      order: 7,
+      image: "assets/images/works/18-the-eternal-bond.jpg",
+      fullImage: "assets/images/works/18-the-eternal-bond.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: true,
+      title: { vi: "Mối liên kết vĩnh cửu", en: "The Eternal Bond" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 270 cm",
+      year: "2023",
+      note: {
+        vi: "Chuyển hóa ký ức về người mẹ và người phụ nữ Á Đông thành hình ảnh ẩn dụ tâm lý đầy nội lực giữa không gian nước và vô thức (Catalogue trang 19 & 23).",
+        en: "Transforms memories of the mother and Asian womanhood into psychological metaphor immersed in water and the unconscious (Catalogue pp. 19 & 23)."
+      }
+    },
+    {
+      id: "13-on-the-back-of-a-dream",
+      order: 8,
+      image: "assets/images/works/13-on-the-back-of-a-dream.jpg",
+      fullImage: "assets/images/works/13-on-the-back-of-a-dream.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: true,
+      title: { vi: "Trên lưng một giấc mơ", en: "On the Back of a Dream" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "135 × 175 cm",
+      year: "2025",
+      note: {
+        vi: "Tác phẩm trưng bày tại ART021 Shanghai và triển lãm “Nơi bóng tối thở” (Catalogue trang 6).",
+        en: "Exhibited at ART021 Shanghai and “Where Shadows Breathe” at Mơ Art Space (Catalogue p. 6)."
+      }
+    },
+    {
+      id: "32-ceramic-breathing-the-between",
+      order: 9,
+      image: "assets/images/works/32-ceramic-breathing-the-between.jpg",
+      fullImage: "assets/images/works/32-ceramic-breathing-the-between.jpg",
       category: "ceramic",
       collection: "painted-ceramics",
-      title: { vi: "Quả trứng bình minh", en: "Vessel of Dawn (Egg Form)" },
-      medium: { vi: "Gốm men màu thủ công", en: "Hand-painted glazed ceramic" },
-      dimensions: "48 × 32 × 32 cm",
+      featuredOnHome: true,
+      title: { vi: "Thở ở giữa", en: "Breathing The Between" },
+      medium: { vi: "Gốm nung, men thủ công, vẽ tay bằng màu và chất liệu hỗn hợp", en: "Fired ceramic, handmade glaze, hand-painted mixed media" },
+      dimensions: "50 × 30 cm",
       year: "2025",
       note: {
-        vi: "Tác phẩm gốm dáng trứng chuyển sắc từ đỏ thẫm, tím sương đến xanh ngọc, từng trưng bày tại ART021 Thượng Hải và Mơ Art Space.",
-        en: "Ovoid ceramic sculpture transitioning from crimson base through misty lavender to celadon crown, shown at ART021 Shanghai and Mơ Art Space."
+        vi: "Tác phẩm gốm vẽ tay trong chuỗi điêu khắc “Nơi bóng tối thở” — nơi đất, nước, lửa và cơ thể cùng kể câu chuyện về sự chuyển hóa (Catalogue trang 28).",
+        en: "Hand-painted sculptural ceramic vessel from “Where Shadows Breathe”, retelling stories of transformation through earth, water, fire, and body (Catalogue p. 28)."
       }
     },
     {
-      id: "moon-voyage",
-      image: "assets/images/painting-moon-voyage.jpg",
-      fullImage: "assets/images/painting-moon-voyage.jpg",
-      category: "painting",
-      collection: "cosmic-tides",
-      title: { vi: "Chuyến du hành trên vầng trăng", en: "Crescent Moon Voyage" },
-      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
-      dimensions: "50 × 60 cm",
+      id: "33-ceramic-stillwomb",
+      order: 10,
+      image: "assets/images/works/33-ceramic-stillwomb.jpg",
+      fullImage: "assets/images/works/33-ceramic-stillwomb.jpg",
+      category: "ceramic",
+      collection: "painted-ceramics",
+      featuredOnHome: true,
+      title: { vi: "Tĩnh thai", en: "Stillwomb" },
+      medium: { vi: "Gốm nung, men thủ công, vẽ tay bằng màu và chất liệu hỗn hợp", en: "Fired ceramic, handmade glaze, hand-painted mixed media" },
+      dimensions: "25 × 35 cm",
       year: "2025",
       note: {
-        vi: "Những lữ khách mộng du lướt qua thung lũng tím trên cỗ xe hình vầng trăng khuyết.",
-        en: "Dream travelers gliding across twilight hills atop a wheeled crescent moon."
+        vi: "Hình khối tròn đầy gợi nhớ bụng mẹ và tử cung — một chiếc bình ôm chứa thế giới đang hình thành, từng trưng bày tại ART021 Thượng Hải và Mơ Art Space (Catalogue trang 26–27).",
+        en: "Rounded, swelling vessel evoking the maternal womb—a tangible vessel containing a world in formation, shown at ART021 Shanghai and Mơ Art Space (Catalogue pp. 26–27)."
       }
     },
+
+    // --- Additional Major Canvases (2023–2026) ---
+    {
+      id: "12-where-shadows-breathe-01",
+      order: 11,
+      image: "assets/images/works/12-where-shadows-breathe-01.jpg",
+      fullImage: "assets/images/works/12-where-shadows-breathe-01.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Nơi bóng tối thở 01", en: "Where Shadows Breathe 01" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 135 cm",
+      year: "2023",
+      note: {
+        vi: "Tác phẩm khởi nguồn cho tên gọi triển lãm cá nhân “Nơi bóng tối thở”, chứa đựng những câu hỏi triết học, hiện sinh và bản thể học (Catalogue trang 13 & 23).",
+        en: "Namesake painting of “Where Shadows Breathe”, imbued with philosophical, existential, and ontological inquiry (Catalogue pp. 13 & 23)."
+      }
+    },
+    {
+      id: "14-where-nothing-remains-whole",
+      order: 12,
+      image: "assets/images/works/14-where-nothing-remains-whole.jpg",
+      fullImage: "assets/images/works/14-where-nothing-remains-whole.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Nơi không còn nguyên vẹn", en: "Where Nothing Remains Whole" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "135 × 175 cm",
+      year: "2026",
+      note: {
+        vi: "Khảo sát ranh giới mong manh giữa cơ thể, biển nước và thế giới vô thức (Catalogue trang 12 & 23).",
+        en: "Explores the fragile frontier between body, water, and the unconscious (Catalogue pp. 12 & 23)."
+      }
+    },
+    {
+      id: "08-shadowless",
+      order: 13,
+      image: "assets/images/works/08-shadowless.jpg",
+      fullImage: "assets/images/works/08-shadowless.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: false,
+      title: { vi: "Vô ảnh", en: "Shadowless" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 135 cm",
+      year: "2023",
+      note: {
+        vi: "Tác phẩm mở đầu chuỗi hình ảnh trong Catalogue triển lãm “Nơi bóng tối thở” (trang 4).",
+        en: "Opening painting in the “Where Shadows Breathe” exhibition catalogue (page 4)."
+      }
+    },
+    {
+      id: "11-the-hidden-lament",
+      order: 14,
+      image: "assets/images/works/11-the-hidden-lament.jpg",
+      fullImage: "assets/images/works/11-the-hidden-lament.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: false,
+      title: { vi: "Lời than thở ẩn giấu", en: "The Hidden Lament" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "175 × 135 cm",
+      year: "2023",
+      note: {
+        vi: "“Chúng ta lùi vào một cánh cửa phía sau chiếc rèm để tránh ánh sáng... tiếng rên rỉ của con cò với đôi chân khẳng khiu đeo trên lưng tảng đá, vất vả và tần tảo. Sự cô độc không thể giãi bày.” (Catalogue trang 21).",
+        en: "“We step backward through a door behind a curtain to escape the light... the groaning of the egret with spindly legs carrying a heavy stone upon its back, striving, enduring—an unspeakable solitude.” (Catalogue p. 21)."
+      }
+    },
+    {
+      id: "15-the-weight-of-air",
+      order: 15,
+      image: "assets/images/works/15-the-weight-of-air.jpg",
+      fullImage: "assets/images/works/15-the-weight-of-air.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: false,
+      title: { vi: "Sức nặng của không khí", en: "The Weight of Air" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "110 × 185 cm",
+      year: "2023",
+      note: {
+        vi: "Lấy cảm hứng từ bài thơ “Thương vợ” của Trần Tế Xương: “Những con sông bạc mỏng từ xa dưới những đám mây lỏng lẻo... Tiếng kêu mệt mỏi của đàn cò trắng. Áp lực và sự miễn cưỡng.” (Catalogue trang 17).",
+        en: "Inspired by Trần Tế Xương’s classic poem “Love for My Wife”: “Silver rivers thinning out beneath drifting clouds... The weary cries of white egrets. Pressure and reluctance.” (Catalogue p. 17)."
+      }
+    },
+    {
+      id: "16-gaze",
+      order: 16,
+      image: "assets/images/works/16-gaze.jpg",
+      fullImage: "assets/images/works/16-gaze.jpg",
+      category: "painting",
+      collection: "early-mythologies",
+      featuredOnHome: false,
+      title: { vi: "Ánh nhìn", en: "Gaze" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "110 × 185 cm",
+      year: "2023",
+      note: {
+        vi: "Đối thoại giữa ánh nhìn quan sát và sự hiện diện đa diện của chủ thể nữ trong không gian huyền ảo (Catalogue trang 8).",
+        en: "A meditation on the observing gaze and the multifaceted presence of the female subject (Catalogue p. 8)."
+      }
+    },
+
+    // --- Mid-size 2026 Paintings ---
+    {
+      id: "01-dream-of-the-hollow",
+      order: 17,
+      image: "assets/images/works/01-dream-of-the-hollow.jpg",
+      fullImage: "assets/images/works/01-dream-of-the-hollow.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Giấc mơ của khoảng trống", en: "Dream of the Hollow" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "70 × 50 cm",
+      year: "2026",
+      note: {
+        vi: "Chuỗi tranh sáng tác năm 2026 cho triển lãm “Nơi bóng tối thở” (Catalogue trang 39).",
+        en: "From the 2026 painting series for “Where Shadows Breathe” (Catalogue p. 39)."
+      }
+    },
+    {
+      id: "02-between-the-two-silent-shores",
+      order: 18,
+      image: "assets/images/works/02-between-the-two-silent-shores.jpg",
+      fullImage: "assets/images/works/02-between-the-two-silent-shores.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Giữa hai bờ im lặng", en: "Between the Two Silent Shores" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "70 × 50 cm",
+      year: "2026",
+      note: {
+        vi: "Chuỗi tranh sáng tác năm 2026 cho triển lãm “Nơi bóng tối thở” (Catalogue trang 37).",
+        en: "From the 2026 painting series for “Where Shadows Breathe” (Catalogue p. 37)."
+      }
+    },
+    {
+      id: "03-bloom",
+      order: 19,
+      image: "assets/images/works/03-bloom.jpg",
+      fullImage: "assets/images/works/03-bloom.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Nở rộ", en: "Bloom" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "70 × 50 cm",
+      year: "2026",
+      note: {
+        vi: "Chuỗi tranh sáng tác năm 2026 cho triển lãm “Nơi bóng tối thở” (Catalogue trang 39).",
+        en: "From the 2026 painting series for “Where Shadows Breathe” (Catalogue p. 39)."
+      }
+    },
+    {
+      id: "04-echoes-of-silence-01",
+      order: 20,
+      image: "assets/images/works/04-echoes-of-silence-01.jpg",
+      fullImage: "assets/images/works/04-echoes-of-silence-01.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Tiếng vọng của tĩnh lặng 01", en: "Echoes of Silence 01" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "70 × 50 cm",
+      year: "2026",
+      note: {
+        vi: "Song hành cùng tác phẩm gốm “Tiếng vọng của tĩnh lặng 02” trong triển lãm cá nhân (Catalogue trang 37).",
+        en: "Companion painting to the ceramic vessel “Echoes of Silence 02” (Catalogue p. 37)."
+      }
+    },
+    {
+      id: "05-source",
+      order: 21,
+      image: "assets/images/works/05-source.jpg",
+      fullImage: "assets/images/works/05-source.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Nguồn", en: "Source" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "76.8 × 51 cm",
+      year: "2026",
+      note: {
+        vi: "Tác phẩm trưng bày tại triển lãm “Nơi bóng tối thở” (Catalogue trang 34).",
+        en: "Exhibited in “Where Shadows Breathe” (Catalogue p. 34)."
+      }
+    },
+    {
+      id: "06-birth-of-a-new-world",
+      order: 22,
+      image: "assets/images/works/06-birth-of-a-new-world.jpg",
+      fullImage: "assets/images/works/06-birth-of-a-new-world.jpg",
+      category: "painting",
+      collection: "where-shadows-breathe",
+      featuredOnHome: false,
+      title: { vi: "Sự ra đời của một thế giới mới", en: "Birth of a New World" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "51 × 61 cm",
+      year: "2026",
+      note: {
+        vi: "Tác phẩm trưng bày tại triển lãm “Nơi bóng tối thở” (Catalogue trang 34).",
+        en: "Exhibited in “Where Shadows Breathe” (Catalogue p. 34)."
+      }
+    },
+
+    // --- Intimate Small Studies Series (30.5 × 25.4 cm, 2026) ---
+    {
+      id: "21-carrying-along",
+      order: 23,
+      image: "assets/images/works/21-carrying-along.jpg",
+      fullImage: "assets/images/works/21-carrying-along.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Mang theo", en: "Carrying Along" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ (30.5 × 25.4 cm) sáng tác năm 2026 (Catalogue trang 41).",
+        en: "From the 2026 series of nine intimate canvases (30.5 × 25.4 cm) (Catalogue p. 41)."
+      }
+    },
+    {
+      id: "22-emergence",
+      order: 24,
+      image: "assets/images/works/22-emergence.jpg",
+      fullImage: "assets/images/works/22-emergence.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Chớm", en: "Emergence" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 42).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 42)."
+      }
+    },
+    {
+      id: "23-passing",
+      order: 25,
+      image: "assets/images/works/23-passing.jpg",
+      fullImage: "assets/images/works/23-passing.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Qua", en: "Passing" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 45).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 45)."
+      }
+    },
+    {
+      id: "24-retaining",
+      order: 26,
+      image: "assets/images/works/24-retaining.jpg",
+      fullImage: "assets/images/works/24-retaining.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Giữ", en: "Retaining" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 41).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 41)."
+      }
+    },
+    {
+      id: "25-shrinking-inward",
+      order: 27,
+      image: "assets/images/works/25-shrinking-inward.jpg",
+      fullImage: "assets/images/works/25-shrinking-inward.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Nhỏ lại", en: "Shrinking Inward" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 41).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 41)."
+      }
+    },
+    {
+      id: "26-the-dance",
+      order: 28,
+      image: "assets/images/works/26-the-dance.jpg",
+      fullImage: "assets/images/works/26-the-dance.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Khiêu vũ", en: "The Dance" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 44).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 44)."
+      }
+    },
+    {
+      id: "27-the-netherworld",
+      order: 29,
+      image: "assets/images/works/27-the-netherworld.jpg",
+      fullImage: "assets/images/works/27-the-netherworld.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Tầng dưới", en: "The Netherworld" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 42).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 42)."
+      }
+    },
+    {
+      id: "28-there",
+      order: 30,
+      image: "assets/images/works/28-there.jpg",
+      fullImage: "assets/images/works/28-there.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Ở đó", en: "There" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 44).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 44)."
+      }
+    },
+    {
+      id: "29-threshold",
+      order: 31,
+      image: "assets/images/works/29-threshold.jpg",
+      fullImage: "assets/images/works/29-threshold.jpg",
+      category: "painting",
+      collection: "small-studies-2026",
+      featuredOnHome: false,
+      title: { vi: "Ngưỡng", en: "Threshold" },
+      medium: { vi: "Sơn dầu trên toan", en: "Oil on canvas" },
+      dimensions: "30.5 × 25.4 cm",
+      year: "2026",
+      note: {
+        vi: "Thuộc chuỗi 9 bức sơn dầu khổ nhỏ sáng tác năm 2026 (Catalogue trang 45).",
+        en: "From the 2026 series of nine intimate canvases (Catalogue p. 45)."
+      }
+    },
+
+    // --- Remaining 3 Hand-Painted Ceramics (5 total with Stillwomb & Breathing The Between) ---
+    {
+      id: "30-ceramic-hollow-face",
+      order: 32,
+      image: "assets/images/works/30-ceramic-hollow-face.jpg",
+      fullImage: "assets/images/works/30-ceramic-hollow-face.jpg",
+      category: "ceramic",
+      collection: "painted-ceramics",
+      featuredOnHome: false,
+      title: { vi: "Gương mặt rỗng", en: "Hollow Face" },
+      medium: { vi: "Gốm nung, men thủ công, vẽ tay bằng màu và chất liệu hỗn hợp", en: "Fired ceramic, handmade glaze, hand-painted mixed media" },
+      dimensions: "45 × 20 cm",
+      year: "2025",
+      note: {
+        vi: "Tác phẩm gốm vẽ tay trong triển lãm “Nơi bóng tối thở” — gốm trở thành dạng ký ức vật chất kể câu chuyện khởi nguyên bằng đất, nước, lửa và cơ thể (Catalogue trang 26–27).",
+        en: "Hand-painted ceramic vessel in “Where Shadows Breathe”—ceramic as material memory retelling origins through earth, water, fire, and body (Catalogue pp. 26–27)."
+      }
+    },
+    {
+      id: "31-ceramic-dancing-02",
+      order: 33,
+      image: "assets/images/works/31-ceramic-dancing-02.jpg",
+      fullImage: "assets/images/works/31-ceramic-dancing-02.jpg",
+      category: "ceramic",
+      collection: "painted-ceramics",
+      featuredOnHome: false,
+      title: { vi: "Khiêu vũ 02", en: "Dancing 02" },
+      medium: { vi: "Gốm nung, men thủ công, vẽ tay bằng màu và chất liệu hỗn hợp", en: "Fired ceramic, handmade glaze, hand-painted mixed media" },
+      dimensions: "25 × 35 cm",
+      year: "2026",
+      note: {
+        vi: "Tác phẩm gốm vẽ tay đối thoại cùng bức tranh “Khiêu vũ” trong chuỗi sáng tác năm 2026 (Catalogue trang 28).",
+        en: "Hand-painted sculptural vessel conversing with the 2026 painting “The Dance” (Catalogue p. 28)."
+      }
+    },
+    {
+      id: "34-ceramic-echoes-of-silence-02",
+      order: 34,
+      image: "assets/images/works/34-ceramic-echoes-of-silence-02.jpg",
+      fullImage: "assets/images/works/34-ceramic-echoes-of-silence-02.jpg",
+      category: "ceramic",
+      collection: "painted-ceramics",
+      featuredOnHome: false,
+      title: { vi: "Tiếng vọng của tĩnh lặng 02", en: "Echoes of Silence 02" },
+      medium: { vi: "Gốm nung, men thủ công, vẽ tay bằng màu và chất liệu hỗn hợp", en: "Fired ceramic, handmade glaze, hand-painted mixed media" },
+      dimensions: "30 × 40 cm",
+      year: "2026",
+      note: {
+        vi: "Tác phẩm gốm vẽ tay song hành cùng bức tranh “Tiếng vọng của tĩnh lặng 01” (Catalogue trang 28).",
+        en: "Hand-painted ceramic vessel paired with the painting “Echoes of Silence 01” (Catalogue p. 28)."
+      }
+    },
+
+    // --- Exhibition Installation Views ---
     {
       id: "installation-view-mo-1",
+      order: 35,
       image: "assets/images/installation-triptych.jpg",
       fullImage: "assets/images/installation-triptych.jpg",
       category: "installation",
-      collection: "where-shadows-breathe",
+      collection: "exhibition-views",
+      featuredOnHome: false,
       title: { vi: "Không gian triển lãm “Nơi bóng tối thở” I", en: "“Where Shadows Breathe” Installation View I" },
       medium: { vi: "Sắp đặt hội họa & gốm tại Mơ Art Space", en: "Painting & ceramic spatial installation, Mơ Art Space" },
       dimensions: "Site-specific installation",
       year: "2026",
       note: {
-        vi: "Ánh sáng tập trung làm nổi bật đối thoại thị giác giữa bộ tranh ba tấm treo cao và dòng bình gốm dưới sàn.",
-        en: "Focused gallery lighting highlighting the dialogue between the suspended triptych and the serpentine ceramic floor ensemble."
+        vi: "Bức tranh khổ lớn “Trong mặt nước ấy, rất khẽ” treo cao phía trên dải bục uốn lượn trưng bày 5 tác phẩm gốm vẽ tay tại Mơ Art Space, Hà Nội.",
+        en: "The panoramic painting “Within That Water, Softly” suspended above the serpentine plinth displaying five hand-painted ceramic vessels at Mơ Art Space, Hanoi."
       }
     },
     {
       id: "installation-view-mo-2",
+      order: 36,
       image: "assets/images/installation-nocturne.jpg",
       fullImage: "assets/images/installation-nocturne.jpg",
       category: "installation",
-      collection: "where-shadows-breathe",
+      collection: "exhibition-views",
+      featuredOnHome: false,
       title: { vi: "Không gian triển lãm “Nơi bóng tối thở” II", en: "“Where Shadows Breathe” Installation View II" },
       medium: { vi: "Sắp đặt hội họa & gốm tại Mơ Art Space", en: "Painting & ceramic spatial installation, Mơ Art Space" },
       dimensions: "Site-specific installation",
       year: "2026",
       note: {
-        vi: "Góc nhìn cận cảnh năm tác phẩm gốm vẽ tay trong tương quan với bức tranh tường mang sắc lam tím.",
-        en: "Intimate gallery perspective pairing the five hand-painted ceramic vessels with the illuminated nocturnal canvas."
+        vi: "Góc nhìn không gian kết hợp tranh tường và năm tác phẩm gốm: Gương mặt rỗng, Tĩnh thai, Thở ở giữa, Khiêu vũ 02 và Tiếng vọng của tĩnh lặng 02.",
+        en: "Gallery view pairing wall canvas with all five ceramic vessels: Hollow Face, Stillwomb, Breathing The Between, Dancing 02, and Echoes of Silence 02."
       }
     },
     {
       id: "art021-shanghai-view",
+      order: 37,
       image: "assets/images/exhibition-art021.jpg",
       fullImage: "assets/images/exhibition-art021.jpg",
       category: "installation",
-      collection: "art021-showcase",
+      collection: "exhibition-views",
+      featuredOnHome: false,
       title: { vi: "Không gian trưng bày ART021 Thượng Hải", en: "ART021 Shanghai Presentation View" },
       medium: { vi: "Hội họa sơn dầu & gốm trên bục trắng", en: "Oil paintings & ceramic sculpture on plinth" },
       dimensions: "Booth presentation",
       year: "2025",
       note: {
-        vi: "Trưng bày kết hợp tranh khổ lớn “Đầm sen giờ chạng vạng”, gốm dáng trứng và tranh “Chuyến du hành trên vầng trăng” tại ART021 Thượng Hải.",
-        en: "Curated presentation bringing together “Twilight Lotus Sanctuary”, the ovoid ceramic vessel, and “Crescent Moon Voyage” at ART021 Shanghai."
+        vi: "Trưng bày kết hợp tác phẩm “Trên lưng một giấc mơ” (135 × 175 cm) và bình gốm “Tĩnh thai” (Stillwomb) tại ART021 Shanghai Contemporary Art Fair.",
+        en: "Curated booth presentation featuring “On the Back of a Dream” (135 × 175 cm) alongside the sculptural ceramic “Stillwomb” at ART021 Shanghai Contemporary Art Fair."
       }
     }
   ],
@@ -428,135 +919,160 @@ const SITE_DATA = {
   collections: [
     {
       slug: "where-shadows-breathe",
-      cover: "assets/images/installation-triptych.jpg",
-      year: "2026",
+      cover: "assets/images/works/20-where-shadows-breathe-02.jpg",
+      year: "2024–2026",
       title: { vi: "Nơi bóng tối thở", en: "Where Shadows Breathe" },
-      subtitle: { vi: "Triển lãm cá nhân · Mơ Art Space", en: "Solo Exhibition · Mơ Art Space" },
+      subtitle: { vi: "Hội họa chủ đạo · Mơ Art Space", en: "Key Canvases · Solo Exhibition" },
       description: {
-        vi: "Chuỗi tác phẩm hội họa khổ lớn và sắp đặt gốm từ triển lãm cá nhân đầu tay của Iris Sa do Đỗ Tường Linh giám tuyển. Không gian bóng tối được tiết chế ánh sáng để từng đường nét, sắc lam tím và lớp men gốm khẽ lên tiếng.",
-        en: "Large-scale canvases and spatial ceramic installations from Iris Sa’s debut solo exhibition curated by Đỗ Tường Linh. Dimmed architectural lighting lets indigo pigments and glazed surfaces resonate in stillness."
+        vi: "Những bức sơn dầu khổ lớn và trung tâm của triển lãm cá nhân đầu tay “Nơi bóng tối thở” (giám tuyển Đỗ Tường Linh), nơi biển nước, vô thức và những giấc mơ giao thoa thành một vũ trụ nữ tính đầy nội lực.",
+        en: "Signature large- and mid-scale canvases from Iris Sa’s debut solo exhibition “Where Shadows Breathe” (curated by Đỗ Tường Linh), where sea, unconscious memory, and dreams coalesce into a luminous feminine cosmos."
       },
       artworkIds: [
-        "installation-view-mo-1",
-        "where-shadows-breathe-triptych",
-        "installation-view-mo-2",
-        "fox-mask-shore",
-        "ceramics-serpentine"
+        "20-where-shadows-breathe-02",
+        "17-within-that-water-softly",
+        "19-sacred-bloom",
+        "13-on-the-back-of-a-dream",
+        "14-where-nothing-remains-whole",
+        "12-where-shadows-breathe-01",
+        "01-dream-of-the-hollow",
+        "02-between-the-two-silent-shores",
+        "03-bloom",
+        "04-echoes-of-silence-01",
+        "05-source",
+        "06-birth-of-a-new-world"
       ]
     },
     {
-      slug: "nocturnal-lotus",
-      cover: "assets/images/painting-winged-offering.jpg",
-      year: "2024–2026",
-      title: { vi: "Đầm sen & Sinh thể lai", en: "Nocturnal Lotus & Hybrids" },
-      subtitle: { vi: "Sơn dầu trên toan", en: "Oil on Canvas Series" },
+      slug: "early-mythologies",
+      cover: "assets/images/works/10-between-flesh-and-dream.jpg",
+      year: "2023",
+      title: { vi: "Thần thoại sơ khởi (2023)", en: "Early Mythologies (2023)" },
+      subtitle: { vi: "Sơn dầu khổ lớn · Ký ức & Bản thể", en: "Large-Scale Oil Paintings" },
       description: {
-        vi: "Những câu chuyện ngụ ngôn hiện đại về thân phận nữ giới, tình mẫu tử và mối giao cảm giữa con người với loài vật. Hình tượng mặt nạ cáo, đôi cánh trắng và đầm sen đêm trở thành ngôn ngữ biểu tượng xuyên suốt của Iris Sa.",
-        en: "Modern fables of womanhood, tenderness, and interspecies kinship. Fox masks, luminous wings, cranes, and midnight lotus ponds form Iris Sa’s recurring symbolic lexicon."
+        vi: "Loạt tác phẩm sơn dầu khổ lớn năm 2023 đặt nền móng cho ngôn ngữ hiện thực huyền ảo của Iris Sa — đối thoại với văn chương, thi kệ và ký ức về người mẹ, người phụ nữ Á Đông.",
+        en: "Foundational 2023 large-scale oil paintings establishing Iris Sa’s magical-realist lexicon—conversing with poetry, Buddhist verses, and memories of Asian motherhood and resilience."
       },
       artworkIds: [
-        "winged-offering",
-        "lotus-pond-nocturne",
-        "fox-mask-shore"
+        "10-between-flesh-and-dream",
+        "07-the-mirror-of-illusions",
+        "09-is-there-anybody-out-there",
+        "18-the-eternal-bond",
+        "11-the-hidden-lament",
+        "15-the-weight-of-air",
+        "08-shadowless",
+        "16-gaze"
       ]
     },
     {
       slug: "painted-ceramics",
-      cover: "assets/images/ceramics-installation.jpg",
+      cover: "assets/images/works/32-ceramic-breathing-the-between.jpg",
       year: "2025–2026",
       title: { vi: "Gốm vẽ tay", en: "Painted Ceramics" },
-      subtitle: { vi: "Điêu khắc & Bình gốm men màu", en: "Glazed Ceramic Vessels" },
+      subtitle: { vi: "5 tác phẩm gốm nung & men thủ công", en: "5 Glazed Sculptural Vessels" },
       description: {
-        vi: "Bên cạnh mặt phẳng toan, Iris Sa chuyển dịch các hình tượng mộng mị lên bề mặt cong của bình gốm. Mỗi chiếc bình mang một dáng hình hữu cơ khác nhau — từ dáng trứng bình minh đến bình cổ cao — tạo nên một hệ sinh thái điêu khắc giàu chất hội họa.",
-        en: "Extending her painterly universe beyond flat canvas, Iris Sa renders dreamlike motifs onto organic ceramic silhouettes—from iridescent ovoids to tall necked vessels—forming sculptural companions to her paintings."
+        vi: "“Nếu biển là một dạng tử cung khổng lồ của tự nhiên, thì gốm là phiên bản thu nhỏ, hữu hình của không gian ấy.” Năm tác phẩm gốm nung, men thủ công và vẽ tay kể câu chuyện về khởi nguyên bằng đất, nước, lửa và cơ thể.",
+        en: "“If the sea is a vast natural womb, then ceramics become its smaller, tangible counterpart.” Five fired, handmade-glazed, and hand-painted vessels retelling origin myths through earth, water, fire, and body."
       },
       artworkIds: [
-        "ceramics-serpentine",
-        "egg-vessel-iridescent",
-        "installation-view-mo-2"
+        "32-ceramic-breathing-the-between",
+        "33-ceramic-stillwomb",
+        "30-ceramic-hollow-face",
+        "31-ceramic-dancing-02",
+        "34-ceramic-echoes-of-silence-02"
       ]
     },
     {
-      slug: "art021-showcase",
-      cover: "assets/images/exhibition-art021.jpg",
-      year: "2025",
-      title: { vi: "ART021 Thượng Hải", en: "ART021 Shanghai" },
-      subtitle: { vi: "Hội chợ Nghệ thuật Đương đại", en: "Contemporary Art Fair Showcase" },
+      slug: "small-studies-2026",
+      cover: "assets/images/works/29-threshold.jpg",
+      year: "2026",
+      title: { vi: "Những mảnh thì thầm (30.5 × 25.4 cm)", en: "Intimate Studies (30.5 × 25.4 cm)" },
+      subtitle: { vi: "9 bức sơn dầu khổ nhỏ · 2026", en: "9 Small-Format Oil Canvases" },
       description: {
-        vi: "Không gian trưng bày đối thoại giữa hội họa và gốm của Iris Sa trên nền tường trắng tinh giản tại Hội chợ Nghệ thuật Đương đại ART021 Thượng Hải.",
-        en: "A crisp white-cube dialogue between Iris Sa’s canvases and ceramic sculpture presented at ART021 Shanghai Contemporary Art Fair."
+        vi: "Chín bức sơn dầu khổ nhỏ (30.5 × 25.4 cm) sáng tác năm 2026 — như những mảnh nhật ký tâm tưởng ghi lại các trạng thái chuyển hóa tinh tế: Giữ, Mang theo, Nhỏ lại, Chớm, Tầng dưới, Ở đó, Khiêu vũ, Qua và Ngưỡng.",
+        en: "Nine intimate oil paintings (30.5 × 25.4 cm, 2026) functioning as visual diary fragments capturing subtle states of becoming: Retaining, Carrying Along, Shrinking Inward, Emergence, The Netherworld, There, The Dance, Passing, and Threshold."
       },
       artworkIds: [
-        "art021-shanghai-view",
-        "lotus-pond-nocturne",
-        "egg-vessel-iridescent",
-        "moon-voyage"
+        "24-retaining",
+        "21-carrying-along",
+        "25-shrinking-inward",
+        "22-emergence",
+        "27-the-netherworld",
+        "28-there",
+        "26-the-dance",
+        "23-passing",
+        "29-threshold"
       ]
     },
     {
-      slug: "cosmic-tides",
-      cover: "assets/images/painting-triptych-waves.jpg",
+      slug: "exhibition-views",
+      cover: "assets/images/installation-triptych.jpg",
       year: "2025–2026",
-      title: { vi: "Sóng vũ trụ & Vầng trăng", en: "Cosmic Tides & Moons" },
-      subtitle: { vi: "Cảnh quan huyền ảo", en: "Cosmological Dreamscapes" },
+      title: { vi: "Không gian trưng bày", en: "Exhibition Views" },
+      subtitle: { vi: "Mơ Art Space & ART021 Thượng Hải", en: "Mơ Art Space & ART021 Shanghai" },
       description: {
-        vi: "Những dải sóng lam tím trải dài vô tận, vầng trăng khuyết và đường chân trời hồng sương mở ra cảm thức vũ trụ học mang đậm tính nữ và sự chữa lành.",
-        en: "Sweeping ribbons of cerulean and plum tides, glowing crescents, and rose-tinted horizons unfold into an intimate, restorative cosmology."
+        vi: "Tư liệu sắp đặt không gian triển lãm cá nhân “Nơi bóng tối thở” tại Mơ Art Space (Hà Nội) và không gian trưng bày tại Hội chợ Nghệ thuật Đương đại ART021 Thượng Hải.",
+        en: "Installation documentation from the debut solo exhibition “Where Shadows Breathe” at Mơ Art Space (Hanoi) and the booth presentation at ART021 Shanghai Contemporary Art Fair."
       },
       artworkIds: [
-        "where-shadows-breathe-triptych",
-        "moon-voyage",
-        "installation-view-mo-1"
+        "installation-view-mo-1",
+        "installation-view-mo-2",
+        "art021-shanghai-view"
       ]
     }
   ],
 
   articles: [
     {
-      id: "where-shadows-breathe-review",
+      id: "constructing-a-feminine-cosmos",
       date: "10.2026",
-      source: "Mơ Art Space · Exhibition Essay",
+      source: "Đỗ Tường Linh · Catalogue Where Shadows Breathe",
       title: {
-        vi: "Nơi bóng tối thở: Thần thoại cá nhân của Iris Sa",
-        en: "Where Shadows Breathe: The Personal Mythology of Iris Sa"
+        vi: "Kiến tạo một vũ trụ nữ tính: Cơ thể, ký ức và thế giới khác trong thực hành của Iris Sa",
+        en: "Constructing a Feminine Cosmos: Body, Memory, and Other Worlds in the Practice of Iris Sa"
       },
       excerpt: {
-        vi: "Triển lãm cá nhân đầu tiên của nữ nghệ sĩ sinh năm 1998 tại Mơ Art Space (Hà Nội), do Đỗ Tường Linh giám tuyển, mở ra một cõi chạng vạng nơi tranh khổ lớn và gốm vẽ tay đối thoại cùng nhau trong ánh sáng tiết chế.",
-        en: "Curated by Đỗ Tường Linh at Mơ Art Space in Hanoi, the 1998-born artist’s debut solo show opens a twilight sanctuary where large-scale canvases and painted ceramics quietly converse in sculptural darkness."
+        vi: "Thực hành của Iris Sa được xây dựng trên sự giao thoa giữa hiện thực huyền ảo, giấc mơ và những hình thức tưởng tượng mang tính vũ trụ học. Thế giới ấy không được tìm thấy — nó được tạo ra.",
+        en: "The practice of Iris Sa is grounded in an intersection of magical realism, dreams, and cosmological imagination. This world is not found—it is made."
       },
       body: {
         vi: [
-          "Bước vào không gian tầng B3 của Mơ Art Space (136 Hàng Trống, Hà Nội), người xem lập tức rời bỏ nhịp điệu ồn ã của phố thị để tiến vào một khoảng lặng gần như nghi lễ. Dưới ánh đèn rọi có chủ đích, những bức sơn dầu khổ lớn mang sắc lam trầm, tím khói và hồng hoàng hôn của Iris Sa hiện lên như những cánh cửa dẫn vào giấc mơ.",
-          "Dưới sàn triển lãm, năm tác phẩm gốm vẽ tay đặt dọc theo một dải bục uốn lượn mềm mại như dòng suối. Không dừng lại ở vai trò phụ trợ cho hội họa, những chiếc bình gốm của Iris Sa mang dáng vẻ của những sinh thể trầm mặc — khi như quả trứng chứa mầm sáng bình minh, khi mang họa tiết đêm rừng và sinh vật huyền ảo.",
-          "Được giám tuyển Đỗ Tường Linh đặt trong cuộc đối thoại mở với các tác phẩm văn chương nữ giới đương đại như “I Who Have Never Known Men” của Jacqueline Harpman hay “My Dreadful Body” của Egana Djabbarova, triển lãm “Nơi bóng tối thở” khẳng định sự chín muồi đáng ngạc nhiên của một tiếng nói trẻ rẽ hướng sang nghệ thuật từ cuối năm 2022."
+          "Thực hành của Iris Sa (Phượng Nguyễn, sinh năm 1998) được xây dựng trên sự giao thoa giữa hiện thực huyền ảo, giấc mơ và những hình thức tưởng tượng mang tính vũ trụ học. Trong các tác phẩm hội họa và gốm, nghệ sĩ kiến tạo một thế giới trong đó phụ nữ, động vật, thực vật và những sinh thể lai tồn tại bên ngoài những quy luật ổn định của thực tại.",
+          "Một trong những đặc điểm nổi bật của thế giới ấy là sự hiện diện áp đảo của phụ nữ. Họ xuất hiện trong nhiều trạng thái tâm lý và hình thái tồn tại khác nhau: khi là người mẹ, khi là một cơ thể bị tổn thương, khi là chủ thể quan sát, khi là một sinh vật gần với tự nhiên, hoặc như một phiên bản khác của chính nghệ sĩ. Đặt trong đối thoại với “I Who Have Never Known Men” của Jacqueline Harpman và “My Dreadful Body” của Egana Djabbarova, Iris Sa kiến tạo một thế giới mới bao quanh những cơ thể ấy.",
+          "Trong các tác phẩm “Nơi không còn nguyên vẹn”, “Nơi bóng tối thở 01”, “Mối liên kết vĩnh cửu”, “Trong mặt nước ấy, rất khẽ” và “Sức nặng của không khí”, biển và nước trở thành motif xuyên suốt — vừa là cảnh quan, vừa là vô thức nơi sự sống khởi sinh và tái sinh. Không chỉ trong hội họa, Iris còn tìm đến gốm như một phiên bản thu nhỏ, hữu hình của không gian ấy: đất, nước và lửa cùng kể câu chuyện khởi nguyên.",
+          "Các tác phẩm không chỉ kể câu chuyện về phụ nữ, mà đặt ra câu hỏi về khả năng kiến tạo thế giới từ vị trí của một chủ thể nữ. Thế giới ấy không được tìm thấy. Nó được tạo ra. Và chính hành động tạo ra thế giới đó trở thành cách Iris Sa hiểu về sự tồn tại của mình. — Đỗ Tường Linh"
         ],
         en: [
-          "Stepping into the B3 gallery of Mơ Art Space (136 Hang Trong, Hanoi), visitors leave behind the bustle of the Old Quarter for an almost ceremonial stillness. Under tightly focused spotlights, Iris Sa’s large-scale oil paintings—steeped in nocturnal teal, misty violet, and dusky rose—emerge like thresholds into dream.",
-          "Across the gallery floor, five hand-painted glazed ceramic vessels trace a sinuous grey plinth like a quiet stream. Far from serving as secondary ornaments to painting, the vessels stand as contemplative beings in their own right—ranging from an iridescent dawn-hued ovoid to midnight-painted silhouettes.",
-          "Placed by curator Đỗ Tường Linh in dialogue with contemporary literature on female solitude and embodiment—including Jacqueline Harpman’s “I Who Have Never Known Men” and Egana Djabbarova’s “My Dreadful Body”—“Where Shadows Breathe” marks a remarkably assured debut by an artist who turned to visual art only in late 2022."
+          "The practice of Iris Sa (Phuong Nguyen, b. 1998) is grounded in an intersection of magical realism, dreams, and forms of cosmological imagination. Across her paintings and ceramic works, the artist constructs a world in which women, animals, plants, and hybrid beings exist beyond the stable laws of reality.",
+          "One of the most striking characteristics of this world is the overwhelming presence of women appearing in multiple psychological states and modes of existence: as mothers, wounded bodies, observing subjects, beings attuned to nature, or alternative versions of the artist herself. Placed in dialogue with Jacqueline Harpman’s “I Who Have Never Known Men” and Egana Djabbarova’s “My Dreadful Body”, Iris Sa constructs a new world around these bodies.",
+          "Across “Where Nothing Remains Whole”, “Where Shadows Breathe 01”, “The Eternal Bond”, “Within That Water, Softly”, and “The Weight of Air”, the sea becomes a recurring image of the unconscious—both nourishing origin and primordial depth. Extending into ceramics, her rounded, hand-painted vessels become a tangible, touchable counterpart to the sea: material memory retold through earth, water, fire, and the body.",
+          "Her works ask what it means for a female subject to construct a world from her own position. This world is not found. It is made. And it is precisely through the act of making this world that Iris Sa comes to understand her own existence. — Do Tuong Linh"
         ]
       }
     },
     {
-      id: "fashion-to-magical-realism",
-      date: "09.2026",
-      source: "Artist Profile · Contemporary Voices",
+      id: "artist-statement-iris-sa",
+      date: "10.2026",
+      source: "Iris Sa · Tuyên ngôn nghệ thuật / Artist Statement",
       title: {
-        vi: "Từ thời trang đến hiện thực huyền ảo: Hành trình thị giác của Phượng Nguyễn",
-        en: "From Fashion to Magical Realism: Inside Iris Sa’s Visual Journey"
+        vi: "Tuyên ngôn nghệ thuật: “Đằng sau những câu chuyện của bạn là chính câu chuyện của mẹ”",
+        en: "Artist Statement: “Behind your story is your mother's story”"
       },
       excerpt: {
-        vi: "Khởi nguồn từ nền tảng thiết kế thời trang trước khi chạm cọ vẽ toàn thời gian cuối năm 2022, Iris Sa mang đến mỹ thuật đương đại Việt Nam một cảm thức tạo hình vừa mộng mị, vừa giàu cấu trúc không gian.",
-        en: "Coming from a fashion background before dedicating herself to painting in late 2022, Iris Sa brings to contemporary Vietnamese art a sensibility at once dreamlike, tactile, and spatially attuned."
+        vi: "Sinh ra và lớn lên trong gia đình nơi người phụ nữ luôn chiếm số lượng ưu thế, hình ảnh người phụ nữ Á Đông và người mẹ trở thành nguồn cảm hứng vô tận để Iris Sa kiến tạo vũ trụ học của riêng mình.",
+        en: "Born and raised in a family where women formed the majority, the image of the Asian woman and the mother became an endless source of inspiration for Iris Sa’s personal cosmology."
       },
       body: {
         vi: [
-          "Không xuất thân từ lò đào tạo mỹ thuật hàn lâm, hành trình đến với hội họa của Iris Sa (Phượng Nguyễn) bắt đầu từ nhu cầu tự sự sâu sắc bên trong. Chính sự tự do khỏi những quy ước cứng nhắc đã giúp cô xây dựng một thế giới hình tượng giàu tính trực giác: những người phụ nữ mang sắc da lam nhạt, chiếc mặt nạ cáo dịu dàng hơn là đe dọa, đàn cò và lá sen trải rộng trong ánh sáng lân tinh.",
-          "Tư duy từ thời trang vẫn hiện diện tinh tế trong cách cô xử lý nhịp điệu bề mặt, bảng màu chuyển sắc mượt mà và những chiếc khung bạc ánh nhũ bọc lấy tác phẩm. Khi mở rộng thực hành sang chất liệu gốm, Iris Sa cho thấy khả năng làm chủ cả hai chiều phẳng và khối, biến triển lãm thành một tổng thể thị giác hoàn chỉnh."
+          "“Đằng sau những câu chuyện của bạn là chính câu chuyện của mẹ, vì mẹ là nơi bạn bắt đầu.” (Mitch Albom, For One More Day). Sinh ra và lớn lên trong gia đình mà người phụ nữ luôn chiếm số lượng ưu thế, hình ảnh người phụ nữ Á Đông, đặc biệt hình ảnh người mẹ luôn là nguồn cảm hứng vô tận trong tôi.",
+          "Tôi mô tả người phụ nữ của mình với cơ thể tròn đầy, được định hình bởi các sắc thái màu trơn đồng điệu cùng thiên nhiên bằng những nét vẽ mềm mại và mảng màu mịn. Việc sử dụng các gam màu xanh, tím, hồng nhằm kích thích trí tưởng tượng; đối lập với vẻ đẹp đầy chất thơ ấy là những gương mặt đôi khi xa cách, đầy thách thức, lúc lại được che đi bởi chiếc mặt nạ không biểu hiện cảm xúc.",
+          "Lấy cảm hứng từ chủ nghĩa hiện thực huyền ảo, tôi tạo ra thế giới mới qua việc tiếp tục đặt câu hỏi về trạng thái vô thức trong khi ngủ của chúng ta. Thiên nhiên cũng đóng vai trò quan trọng và được nhấn mạnh bằng những thân cây khổng lồ tạo cảm giác mênh mông, gợi lên cả vẻ đẹp đồng quê lẫn sự hoang dã tiềm ẩn.",
+          "Nghệ thuật cho phép tôi đối diện với cảm xúc, tìm thấy bản ngã và tạo ra “vũ trụ học” của riêng mình. Cho dù ở thế giới thực, người phụ nữ tìm thấy sự yên bình, phấn khích hay cô đơn, đau khổ, thì trong thế giới của tôi, người phụ nữ và vạn vật luôn được trân trọng và tôn kính."
         ],
         en: [
-          "Untethered from rigid academic formulas, Iris Sa’s turn toward painting in late 2022 grew out of an urgent inner need for storytelling. That freedom shines through her intuitive lexicon: cerulean-tinted female figures, fox masks that feel protective rather than menacing, white cranes, and twilight lotus leaves bathed in quiet luminescence.",
-          "Subtle traces of her fashion sensibility persist in her mastery of silhouette, nuanced tonal transitions, and bespoke silver frames. Expanding into hand-painted ceramics, she bridges two-dimensional painting and tactile object-making into a unified poetic universe."
+          "“Behind your story is your mother's story, because your mother is where you start.” (Mitch Albom, For One More Day). Born and raised in a family where women always formed the majority, the image of the Asian woman, especially the figure of the mother, has been an endless source of inspiration for me.",
+          "I depict my women with full, rounded bodies, defined by solid fields of color in harmony with nature, rendered through soft lines and smooth tones to evoke a dreamlike setting. My deliberate choice of blues, purples, and pinks is intended to stimulate the imagination, contrasting with faces that are at times distant and defiant or concealed behind expressionless masks.",
+          "Drawing inspiration from magical realism, I create new worlds through an ongoing inquiry into our sleeping unconsciousness. Nature plays an equally vital role, emphasized by oversized trees and organic forms that evoke both pastoral beauty and an unmistakable latent wildness.",
+          "Art allows me to confront my emotions, discover my true self, and construct my very own cosmology. Within my world, women and all living things are always cherished and revered."
         ]
       }
     },
@@ -569,16 +1085,16 @@ const SITE_DATA = {
         en: "Womb of Fire and a New Archive of Vietnamese Women Artists"
       },
       excerpt: {
-        vi: "Góp mặt cùng hơn 100 tác phẩm trong dự án triển lãm liên không gian “Dạ Lửa” do Mơ Art Space, Vin Gallery và Gallery Medium phối hợp thực hiện, Iris Sa mang đến một nốt trầm huyền ảo về ký ức và sự tái sinh.",
-        en: "Participating alongside 100 works in the multi-venue project “Womb of Fire” presented by Mơ Art Space, Vin Gallery, and Gallery Medium, Iris Sa contributes a luminous nocturnal meditation on memory and renewal."
+        vi: "Góp mặt cùng hơn 100 tác phẩm trong dự án triển lãm liên không gian “Dạ Lửa” do Mơ Art Space, Vin Gallery và Gallery Medium đồng tổ chức, Iris Sa mang đến một nốt trầm huyền ảo về ký ức và sự tái sinh.",
+        en: "Participating alongside 100 works in the multi-venue project “Womb of Fire” co-organized by Mơ Art Space, Vin Gallery, and Gallery Medium, Iris Sa contributes a luminous nocturnal meditation on memory and renewal."
       },
       body: {
         vi: [
-          "Dự án “Dạ Lửa” (Womb of Fire) do giám tuyển Đỗ Tường Linh khởi xướng kết nối nhiều thế hệ nghệ sĩ nữ và phi nhị nguyên tại Việt Nam và hải ngoại, tạo nên một kho lưu trữ sống về sức bền, lao động nghệ thuật và thân thể nữ giới.",
+          "Dự án “Dạ Lửa” (Womb of Fire, 2025) do giám tuyển Đỗ Tường Linh khởi xướng và đồng tổ chức bởi Vin Gallery, Gallery Medium & Mơ Art Space kết nối nhiều thế hệ nghệ sĩ nữ và phi nhị nguyên tại Việt Nam và hải ngoại.",
           "Giữa bức tranh đa thanh ấy, tác phẩm của Iris Sa nổi bật nhờ bầu không khí trầm lắng và khả năng chuyển hóa những trải nghiệm riêng tư thành biểu tượng phổ quát — nơi nỗi mong manh và sức mạnh nội tại cùng song hành."
         ],
         en: [
-          "Initiated by curator Đỗ Tường Linh across Mơ Art Space, Vin Gallery, and Gallery Medium, “Womb of Fire” gathers generations of Vietnamese, diasporic, and non-binary artists into a living counter-archive of feminine resilience and creative labor.",
+          "Initiated by curator Đỗ Tường Linh and co-organized by Vin Gallery, Gallery Medium & Mơ Art Space (2025), “Womb of Fire” gathers generations of Vietnamese, diasporic, and non-binary artists into a living counter-archive of feminine resilience and creative labor.",
           "Within this polyphonic chorus, Iris Sa’s work stands out for its quiet atmospheric pull, distilling personal vulnerability and inner strength into timeless symbolic imagery."
         ]
       }
@@ -596,8 +1112,8 @@ const SITE_DATA = {
       image: "assets/images/installation-triptych.jpg",
       secondaryImage: "assets/images/installation-nocturne.jpg",
       description: {
-        vi: "Triển lãm cá nhân đầu tiên của Iris Sa giới thiệu loạt tranh sơn dầu khổ lớn và các tác phẩm gốm vẽ tay trong một bố cục sắp đặt giàu tính điện ảnh. Triển lãm khám phá bản thể nữ giới, ký ức và mối liên kết giữa con người với thế giới tự nhiên thông qua ngôn ngữ hiện thực huyền ảo.",
-        en: "Iris Sa’s debut solo exhibition brings together large-scale oil paintings and hand-painted ceramic vessels in an atmospheric spatial installation. The show explores female identity, memory, and human–nature kinship through a deeply personal language of magical realism."
+        vi: "Triển lãm cá nhân đầu tiên của Iris Sa quy tụ 29 tác phẩm sơn dầu trên toan và 5 tác phẩm gốm nung vẽ tay (2023–2026) trong một không gian sắp đặt giàu tính điện ảnh do Đỗ Tường Linh giám tuyển.",
+        en: "Iris Sa’s debut solo exhibition brings together 29 oil paintings on canvas and 5 hand-painted sculptural ceramic vessels (2023–2026) in an atmospheric spatial installation curated by Đỗ Tường Linh."
       }
     },
     {
@@ -609,8 +1125,8 @@ const SITE_DATA = {
       date: { vi: "2025", en: "2025" },
       image: "assets/images/exhibition-art021.jpg",
       description: {
-        vi: "Không gian trưng bày giới thiệu sự kết hợp giữa hội họa sơn dầu và điêu khắc gốm vẽ tay của Iris Sa tới công chúng và các nhà sưu tầm nghệ thuật đương đại châu Á.",
-        en: "A focused presentation introducing the interplay of Iris Sa’s oil paintings and painted ceramic sculptures to international collectors and curators across Asia."
+        vi: "Không gian trưng bày giới thiệu sự đối thoại giữa hội họa sơn dầu (“Trên lưng một giấc mơ”) và điêu khắc gốm vẽ tay (“Tĩnh thai”) của Iris Sa tới các nhà sưu tầm và giám tuyển châu Á.",
+        en: "A focused presentation introducing the dialogue between Iris Sa’s oil painting (“On the Back of a Dream”) and painted ceramic sculpture (“Stillwomb”) to collectors and curators across Asia."
       }
     },
     {
@@ -619,8 +1135,8 @@ const SITE_DATA = {
       title: { vi: "Dạ Lửa (Womb of Fire)", en: "Womb of Fire (Dạ Lửa)" },
       curator: "Đỗ Tường Linh",
       venue: { vi: "Mơ Art Space · Vin Gallery · Gallery Medium", en: "Mơ Art Space · Vin Gallery · Gallery Medium" },
-      date: { vi: "2025 – 2026", en: "2025 – 2026" },
-      image: "assets/images/painting-winged-offering.jpg",
+      date: { vi: "2025", en: "2025" },
+      image: "assets/images/works/10-between-flesh-and-dream.jpg",
       description: {
         vi: "Dự án triển lãm quy mô lớn quy tụ 100 tác phẩm của các nghệ sĩ nữ và phi nhị nguyên Việt Nam, kiến tạo kho lưu trữ sống động về sáng tạo, ký ức và sức bền của người phụ nữ trong nghệ thuật đương đại.",
         en: "A landmark collaborative exhibition assembling 100 works by Vietnamese, diasporic, and non-binary artists to form a living counter-archive of feminine resilience, memory, and creative agency."
@@ -638,9 +1154,9 @@ const SITE_DATA = {
     ],
     group: [
       {
-        year: "2025–2026",
-        vi: "Dạ Lửa (Womb of Fire), Mơ Art Space, Vin Gallery & Gallery Medium, Việt Nam",
-        en: "Womb of Fire (Dạ Lửa), Mơ Art Space, Vin Gallery & Gallery Medium, Vietnam"
+        year: "2025",
+        vi: "Dạ Lửa (Womb of Fire), Giám tuyển: Đỗ Tường Linh — Vin Gallery, Gallery Medium & Mơ Art Space, Việt Nam",
+        en: "Womb of Fire (Dạ Lửa), Curated by Đỗ Tường Linh — Vin Gallery, Gallery Medium & Mơ Art Space, Vietnam"
       },
       {
         year: "2025",
@@ -649,10 +1165,10 @@ const SITE_DATA = {
       }
     ],
     press: [
+      { publication: "Mơ Art Space", title: "Catalogue “Where Shadows Breathe” — Essay by Đỗ Tường Linh & Artist Statement", year: "2026" },
       { publication: "Saigoneer", title: "Where Shadows Breathe — Iris Sa’s Debut Solo Exhibition at Mơ Art Space", year: "2026" },
       { publication: "Hanoi Grapevine", title: "Solo Exhibition “Where Shadows Breathe” by Iris Sa", year: "2026" },
-      { publication: "L’Officiel Vietnam / Art Nation", title: "Womb of Fire (Dạ Lửa) — Contemporary Women & Non-Binary Artists", year: "2025–2026" },
-      { publication: "Mơ Art Space", title: "Curatorial Dossier & Exhibition Archive — Iris Sa", year: "2026" }
+      { publication: "L’Officiel Vietnam / Art Nation", title: "Womb of Fire (Dạ Lửa) — Contemporary Women & Non-Binary Artists", year: "2025" }
     ]
   }
 };

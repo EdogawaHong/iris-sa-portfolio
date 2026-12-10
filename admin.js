@@ -14,19 +14,13 @@ import {
   updateInquiryStatus,
   seedInitialPortfolio,
   compressImageFile
-} from "./firebase-service.js?v=2";
+} from "./firebase-service.js?v=4";
 
 const PRESET_IMAGES = [
   "assets/images/installation-triptych.jpg",
   "assets/images/installation-nocturne.jpg",
   "assets/images/exhibition-art021.jpg",
-  "assets/images/painting-triptych-waves.jpg",
-  "assets/images/painting-winged-offering.jpg",
-  "assets/images/painting-lotus-pond.jpg",
-  "assets/images/ceramics-installation.jpg",
-  "assets/images/painting-fox-reclining.jpg",
-  "assets/images/ceramic-egg-vessel.jpg",
-  "assets/images/painting-moon-voyage.jpg"
+  ...SITE_DATA.artworks.map((w) => w.image).filter((v, i, a) => a.indexOf(v) === i)
 ];
 
 const state = {
