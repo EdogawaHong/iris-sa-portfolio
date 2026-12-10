@@ -64,8 +64,13 @@
       emailLink.href = `mailto:${LIVE_DATA.artist.email}`;
     }
     const igLink = document.getElementById("footer-instagram-link");
-    if (igLink && LIVE_DATA.artist.instagramUrl) {
-      igLink.href = LIVE_DATA.artist.instagramUrl;
+    if (igLink) {
+      const url = LIVE_DATA.artist.instagramUrl;
+      if (url && url !== "https://www.instagram.com/") {
+        igLink.href = url;
+      } else {
+        igLink.href = "https://www.instagram.com/___irissa/";
+      }
     }
     document.querySelectorAll(".site-wordmark, .footer-wordmark").forEach((el) => {
       if (LIVE_DATA.artist.name) el.textContent = LIVE_DATA.artist.name;
@@ -100,6 +105,38 @@
   // =========================================================================
   // RENDERERS
   // =========================================================================
+
+  function renderEditorialWorkCard(work, idx, dataAttr) {
+    const title = localized(work.title);
+    const mediumRaw = localized(work.medium);
+    const shortMedium =
+      mediumRaw.length > 34
+        ? state.lang === "vi"
+          ? "Gốm nung, men thủ công"
+          : "Fired ceramic, handmade glaze"
+        : mediumRaw;
+
+    return `
+      <button type="button" class="editorial-work-card" ${dataAttr}="${idx}" aria-label="${title}">
+        <div class="editorial-work-media">
+          <img src="${work.image}" alt="${title}" loading="lazy" />
+        </div>
+        <div class="editorial-work-info">
+          <div class="editorial-work-titles">
+            <h3 class="editorial-title-vi">${title}</h3>
+          </div>
+          <div class="editorial-work-specs">
+            <div class="editorial-spec-col">
+              <span class="spec-primary">${shortMedium}</span>
+            </div>
+            <div class="editorial-spec-col">
+              <span class="spec-primary">${work.dimensions || ""}</span>
+              <span class="spec-secondary">${work.year || ""}</span>
+            </div>
+          </div>
+        </div>
+      </button>`;
+  }
 
   function renderHome() {
     const slides = LIVE_DATA.heroSlides;
@@ -172,7 +209,7 @@
           </div>
         </section>
 
-        <!-- 3. FEATURED WORKS (5×2 Grid + View More button at bottom) -->
+        <!-- 3. FEATURED WORKS (Stylized Staggered 2-Col Editorial Grid + Right-aligned borderless CTA) -->
         <section class="home-featured">
           <div class="container">
             <div class="section-header-row">
@@ -182,25 +219,13 @@
               </div>
             </div>
 
-            <div class="featured-home-grid">
-              ${works
-                .map(
-                  (work, idx) => `
-                <button type="button" class="home-work-card" data-lightbox-idx="${idx}" aria-label="${localized(work.title)}">
-                  <img src="${work.image}" alt="${localized(work.title)}" loading="lazy" />
-                  <div class="home-work-overlay">
-                    <span>${localized(work.title)}</span>
-                    <small>${work.year}</small>
-                  </div>
-                </button>`
-                )
-                .join("")}
+            <div class="stagger-works-grid">
+              ${works.map((work, idx) => renderEditorialWorkCard(work, idx, "data-lightbox-idx")).join("")}
             </div>
 
             <div class="featured-bottom-cta">
-              <a href="#/featured-works" class="gallery-more-btn">
-                <span>${t("home.readMore")}</span>
-                ${ARROW_SVG}
+              <a href="#/featured-works" class="arrow-link featured-more-link">
+                ${t("home.readMore")} ${ARROW_SVG}
               </a>
             </div>
           </div>
@@ -212,10 +237,6 @@
             <div>
               <div class="hairline-rule"></div>
               <h2 class="section-label">${t("home.newsroomLabel")}</h2>
-              <p class="newsroom-subtext">
-                ${t("home.viewAllArticlesPrefix")}
-                <a href="#/library" class="underline-link">${t("home.here")}</a>
-              </p>
             </div>
 
             <div class="newsroom-list">
@@ -443,31 +464,15 @@
                 .join("")}
             </div>
 
-            <div class="featured-3col-grid">
-              ${visibleWorks
-                .map(
-                  (work, idx) => `
-                <article class="museum-card" data-work-idx="${idx}">
-                  <div class="museum-card-media">
-                    <img src="${work.image}" alt="${localized(work.title)}" loading="lazy" />
-                  </div>
-                  <div class="museum-card-meta">
-                    <h2 class="museum-card-title">${localized(work.title)}</h2>
-                    <p class="museum-card-detail">${localized(work.medium)}</p>
-                    <p class="museum-card-detail">${work.dimensions}</p>
-                    <p class="museum-card-detail">${work.year}</p>
-                  </div>
-                </article>`
-                )
-                .join("")}
+            <div class="stagger-works-grid">
+              ${visibleWorks.map((work, idx) => renderEditorialWorkCard(work, idx, "data-work-idx")).join("")}
             </div>
 
             ${
               remaining > 0
                 ? `<div class="featured-bottom-cta">
-                    <button type="button" class="gallery-more-btn" id="load-more-works-btn">
-                      <span>${t("home.readMore")} (${remaining})</span>
-                      ${ARROW_SVG}
+                    <button type="button" class="arrow-link featured-more-link" id="load-more-works-btn">
+                      ${t("home.readMore")} (${remaining}) ${ARROW_SVG}
                     </button>
                   </div>`
                 : ""

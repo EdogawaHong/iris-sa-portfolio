@@ -81,7 +81,7 @@ export function buildDefaultSettings(base) {
       studioAddress: { vi: base.ui.vi.footer.studioAddress, en: base.ui.en.footer.studioAddress },
       representation: { vi: base.ui.vi.footer.representation, en: base.ui.en.footer.representation },
       email: "studio@irissa-art.com",
-      instagramUrl: "https://www.instagram.com/",
+      instagramUrl: "https://www.instagram.com/___irissa/",
       copyright: { vi: base.ui.vi.footer.copyright, en: base.ui.en.footer.copyright }
     },
     cv: {
